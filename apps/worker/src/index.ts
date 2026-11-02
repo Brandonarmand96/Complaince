@@ -6,6 +6,7 @@ import { jobStore, makeQueue, makeWorker } from '@complyos/runtime/jobs';
 import { deliverOutboxBatch, validateDomainEvent } from '@complyos/runtime/governance';
 import { controlWorkflowStore } from '@complyos/runtime/control-workflows';
 import { processFileScans } from '@complyos/runtime/files';
+import { scheduleEvidenceReminders } from '@complyos/runtime/evidence';
 import { loadEnvironment } from './config.js';
 const logger = createLogger();
 async function main() {
@@ -41,6 +42,7 @@ async function main() {
   await scheduleRetests();
   const retestTimer = setInterval(() => { void scheduleRetests(); }, 60 * 60 * 1000);
   const scanFiles=async()=>{try{await processFileScans(db,env.files)}catch{logger.error('Could not process quarantined file scans. Will retry.')}};await scanFiles();const fileScanTimer=setInterval(()=>{void scanFiles()},10000);
+  const remindEvidence=async()=>{try{const rows=await scheduleEvidenceReminders(db);if(rows.length)logger.info({count:rows.length},'Evidence expiration reminders scheduled.')}catch{logger.error('Could not schedule evidence reminders.')}};await remindEvidence();const evidenceReminderTimer=setInterval(()=>{void remindEvidence()},6*60*60*1000);
   logger.info('ComplyOS worker started.');
   let closing = false;
   const shutdown = async () => {
@@ -50,6 +52,7 @@ async function main() {
     clearInterval(outboxTimer);
     clearInterval(retestTimer);
     clearInterval(fileScanTimer);
+    clearInterval(evidenceReminderTimer);
     const deadline = setTimeout(() => process.exit(1), 10000);
     deadline.unref();
     await consumer.close();

@@ -632,31 +632,31 @@ Roadmap reference: E04–E07.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0380 | Add Evidence metadata model. | All required dates, classification, source, owner and validity fields are present. | T0379 |
-| [ ] | T0381 | Add EvidenceVersion relation to File. | A new file version cannot overwrite the old version's reference/hash. | T0380 |
-| [ ] | T0382 | Add evidence-create endpoint using an uploaded file ID. | The file belongs to the tenant and is eligible for the requested state. | T0381 |
-| [ ] | T0383 | Add evidence-metadata update endpoint. | Date ranges are validated and version history is recorded. | T0382 |
-| [ ] | T0384 | Add paginated evidence-list endpoint. | Owner/type/status/expiration filters run on the server. | T0383 |
-| [ ] | T0385 | Port evidence cards to typed API data. | An API failure renders an error, not an empty successful repository. | T0384 |
-| [ ] | T0386 | Build evidence upload form. | It uploads a real file and shows upload/scan state. | T0385 |
-| [ ] | T0387 | Build evidence metadata form. | Required metadata validation is visible and saved. | T0386 |
-| [ ] | T0388 | Add evidence-to-control link table and create action. | A single evidence version supports multiple controls. | T0387 |
-| [ ] | T0389 | Add evidence-to-requirement link table and create action. | Linked requirements retain edition identity. | T0388 |
-| [ ] | T0390 | Add evidence-to-assessment/audit link relations. | Reviewed evidence version is preserved for historical results. | T0389 |
-| [ ] | T0391 | Add evidence asset/vendor/business-unit links. | Every referenced record is checked for tenant compatibility. | T0390 |
-| [ ] | T0392 | Build evidence link picker. | Users add multiple permitted uses without reuploading the file. | T0391 |
-| [ ] | T0393 | Add evidence unlink action. | Removing one link preserves all other uses and file history. | T0392 |
-| [ ] | T0394 | Add evidence submit-for-review action. | Missing required metadata or uncleared malware scan prevents submission. | T0393 |
-| [ ] | T0395 | Add EvidenceReview model with seven validation dimensions. | The reviewed version and each assessment dimension are stored. | T0394 |
-| [ ] | T0396 | Add evidence approve action. | Only the authorized reviewer can approve the submitted version. | T0395 |
-| [ ] | T0397 | Add evidence reject action. | A required rejection reason is recorded and returned to the owner. | T0396 |
-| [ ] | T0398 | Build evidence review form. | It submits a decision against the exact displayed version. | T0397 |
-| [ ] | T0399 | Add evidence refresh/new-version action. | Existing approved history survives replacement. | T0398 |
-| [ ] | T0400 | Connect the Download button to authorized grant/download APIs. | Clicking returns the actual allowed file rather than a timer. | T0399 |
-| [ ] | T0401 | Add evidence expiration classifier. | Boundary-date tests cover current, nearly expired and expired. | T0400 |
-| [ ] | T0402 | Add evidence-expiry reminder job. | Repeated runs do not create duplicate reminders for the same window. | T0401 |
-| [ ] | T0403 | Add EvidenceRequest model and create endpoint. | Requests identify the assignee, related control and deadline. | T0402 |
-| [ ] | T0404 | Build evidence-request response action. | The assignee can attach authorized evidence to fulfill the request. | T0403 |
+| [x] | T0380 | Add Evidence metadata model. | All required dates, classification, source, owner and validity fields are present. | T0379 |
+| [x] | T0381 | Add EvidenceVersion relation to File. | A new file version cannot overwrite the old version's reference/hash. | T0380 |
+| [x] | T0382 | Add evidence-create endpoint using an uploaded file ID. | The file belongs to the tenant and is eligible for the requested state. | T0381 |
+| [x] | T0383 | Add evidence-metadata update endpoint. | Date ranges are validated and version history is recorded. | T0382 |
+| [x] | T0384 | Add paginated evidence-list endpoint. | Owner/type/status/expiration filters run on the server. | T0383 |
+| [x] | T0385 | Port evidence cards to typed API data. | An API failure renders an error, not an empty successful repository. | T0384 |
+| [x] | T0386 | Build evidence upload form. | It uploads a real file and shows upload/scan state. | T0385 |
+| [x] | T0387 | Build evidence metadata form. | Required metadata validation is visible and saved. | T0386 |
+| [x] | T0388 | Add evidence-to-control link table and create action. | A single evidence version supports multiple controls. | T0387 |
+| [x] | T0389 | Add evidence-to-requirement link table and create action. | Linked requirements retain edition identity. | T0388 |
+| [x] | T0390 | Add evidence-to-assessment/audit link relations. | Reviewed evidence version is preserved for historical results. | T0389 |
+| [x] | T0391 | Add evidence asset/vendor/business-unit links. | Every referenced record is checked for tenant compatibility. | T0390 |
+| [x] | T0392 | Build evidence link picker. | Users add multiple permitted uses without reuploading the file. | T0391 |
+| [x] | T0393 | Add evidence unlink action. | Removing one link preserves all other uses and file history. | T0392 |
+| [x] | T0394 | Add evidence submit-for-review action. | Missing required metadata or uncleared malware scan prevents submission. | T0393 |
+| [x] | T0395 | Add EvidenceReview model with seven validation dimensions. | The reviewed version and each assessment dimension are stored. | T0394 |
+| [x] | T0396 | Add evidence approve action. | Only the authorized reviewer can approve the submitted version. | T0395 |
+| [x] | T0397 | Add evidence reject action. | A required rejection reason is recorded and returned to the owner. | T0396 |
+| [x] | T0398 | Build evidence review form. | It submits a decision against the exact displayed version. | T0397 |
+| [x] | T0399 | Add evidence refresh/new-version action. | Existing approved history survives replacement. | T0398 |
+| [x] | T0400 | Connect the Download button to authorized grant/download APIs. | Clicking returns the actual allowed file rather than a timer. | T0399 |
+| [x] | T0401 | Add evidence expiration classifier. | Boundary-date tests cover current, nearly expired and expired. | T0400 |
+| [x] | T0402 | Add evidence-expiry reminder job. | Repeated runs do not create duplicate reminders for the same window. | T0401 |
+| [x] | T0403 | Add EvidenceRequest model and create endpoint. | Requests identify the assignee, related control and deadline. | T0402 |
+| [x] | T0404 | Build evidence-request response action. | The assignee can attach authorized evidence to fulfill the request. | T0403 |
 
 ### 26. Assessment questions and responses
 

@@ -66,6 +66,9 @@ import { RolesPage } from '@/pages/RolesPage';
 import { UserDirectoryPage } from '@/pages/UserDirectoryPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { PlatformAdministrationPage } from '@/pages/PlatformAdministrationPage';
+import { EvidencePage } from '@/pages/EvidencePage';
+import { EvidenceFormPage } from '@/pages/EvidenceFormPage';
+import { EvidenceDetailPage } from '@/pages/EvidenceDetailPage';
 function ProtectedShell() { const { user, loading } = useAuth(); if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Restoring your session…</div>; return user ? <AppShell /> : <Navigate to="/login" replace />; }
 
 export function App() {
@@ -146,12 +149,15 @@ export function App() {
           <Route path="settings" element={<SettingsPage />} />
           <Route path="settings/roles" element={<RolesPage />} />
           <Route path="platform/organizations" element={<PlatformAdministrationPage />} />
+          <Route path="evidence" element={<EvidencePage />} />
+          <Route path="evidence/new" element={<EvidenceFormPage />} />
+          <Route path="evidence/:id" element={<EvidenceDetailPage />} />
           <Route path="controls" element={<ControlsPage />} />
           <Route path="controls/new" element={<ControlFormPage mode="create" />} />
           <Route path="controls/:id" element={<ControlDetailPage />} />
           <Route path="controls/:id/edit" element={<ControlFormPage mode="edit" />} />
           {navSections.flatMap((section) => section.items)
-            .filter((item) => !['/dashboard','/settings/workflows','/approvals','/organizations','/business-units','/departments','/locations','/frameworks','/controls','/programs','/risks','/assets','/vendors','/findings','/tasks','/policies','/audits','/users','/settings'].includes(item.href))
+            .filter((item) => !['/dashboard','/settings/workflows','/approvals','/organizations','/business-units','/departments','/locations','/frameworks','/controls','/programs','/risks','/assets','/vendors','/findings','/tasks','/policies','/audits','/users','/settings','/evidence'].includes(item.href))
             .map((item) => (
               <Route key={item.href} path={item.href} element={
                 <div className="space-y-2">
