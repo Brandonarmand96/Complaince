@@ -69,6 +69,13 @@ import { PlatformAdministrationPage } from '@/pages/PlatformAdministrationPage';
 import { EvidencePage } from '@/pages/EvidencePage';
 import { EvidenceFormPage } from '@/pages/EvidenceFormPage';
 import { EvidenceDetailPage } from '@/pages/EvidenceDetailPage';
+import { AssessmentsPage } from '@/pages/AssessmentsPage';
+import { AssessmentDetailPage } from '@/pages/AssessmentDetailPage';
+import { AssessmentTemplatePage } from '@/pages/AssessmentTemplatePage';
+import { CapasPage } from '@/pages/CapasPage';
+import { CapaDetailPage } from '@/pages/CapaDetailPage';
+import { RiskAcceptancePage } from '@/pages/RiskAcceptancePage';
+import { PolicyContentPage } from '@/pages/PolicyContentPage';
 function ProtectedShell() { const { user, loading } = useAuth(); if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Restoring your session…</div>; return user ? <AppShell /> : <Navigate to="/login" replace />; }
 
 export function App() {
@@ -152,12 +159,19 @@ export function App() {
           <Route path="evidence" element={<EvidencePage />} />
           <Route path="evidence/new" element={<EvidenceFormPage />} />
           <Route path="evidence/:id" element={<EvidenceDetailPage />} />
+          <Route path="assessments" element={<AssessmentsPage />} />
+          <Route path="assessments/:id" element={<AssessmentDetailPage />} />
+          <Route path="assessment-templates" element={<AssessmentTemplatePage />} />
+          <Route path="capas" element={<CapasPage />} />
+          <Route path="capas/:id" element={<CapaDetailPage />} />
+          <Route path="risk-acceptances/:id" element={<RiskAcceptancePage />} />
+          <Route path="policies/:id/content" element={<PolicyContentPage />} />
           <Route path="controls" element={<ControlsPage />} />
           <Route path="controls/new" element={<ControlFormPage mode="create" />} />
           <Route path="controls/:id" element={<ControlDetailPage />} />
           <Route path="controls/:id/edit" element={<ControlFormPage mode="edit" />} />
           {navSections.flatMap((section) => section.items)
-            .filter((item) => !['/dashboard','/settings/workflows','/approvals','/organizations','/business-units','/departments','/locations','/frameworks','/controls','/programs','/risks','/assets','/vendors','/findings','/tasks','/policies','/audits','/users','/settings','/evidence'].includes(item.href))
+            .filter((item) => !['/dashboard','/settings/workflows','/approvals','/organizations','/business-units','/departments','/locations','/frameworks','/controls','/programs','/risks','/assets','/vendors','/findings','/tasks','/policies','/audits','/users','/settings','/evidence','/assessments'].includes(item.href))
             .map((item) => (
               <Route key={item.href} path={item.href} element={
                 <div className="space-y-2">

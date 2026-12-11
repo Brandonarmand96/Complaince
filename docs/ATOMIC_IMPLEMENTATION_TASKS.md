@@ -664,36 +664,36 @@ Roadmap reference: E08–E10.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0405 | Add AssessmentTemplate and section models. | Templates group questions in stable ordered sections. | T0404 |
-| [ ] | T0406 | Add AssessmentQuestion model with response-type definitions. | All nine specified response types can be represented. | T0405 |
-| [ ] | T0407 | Add assessment-template create endpoint. | An authorized manager can create an empty draft template. | T0406 |
-| [ ] | T0408 | Add template-question create endpoint. | Each response type validates its own options/constraints. | T0407 |
-| [ ] | T0409 | Build question editor. | Question text, requirement, evidence expectations and response type persist. | T0408 |
-| [ ] | T0410 | Add Assessment model pinned to program/version/template snapshot. | Changing the template does not change an existing assessment. | T0409 |
-| [ ] | T0411 | Add assessment-create endpoint. | Scope and assessment type are validated. | T0410 |
-| [ ] | T0412 | Add assessment-list endpoint. | It is tenant scoped and paginated. | T0411 |
-| [ ] | T0413 | Port assessment list to its API hook. | Opening an assessment navigates to a real detail route. | T0412 |
-| [ ] | T0414 | Add assessment-assignee action. | Each question is assigned to an active eligible membership. | T0413 |
-| [ ] | T0415 | Build question-assignment panel. | Assignees and due dates persist after reload. | T0414 |
-| [ ] | T0416 | Add AssessmentResponse model. | Answers preserve question revision, status, submitter and attachments. | T0415 |
-| [ ] | T0417 | Add response-save endpoint with discriminated validation. | Numeric/date/choice/file responses reject incompatible values. | T0416 |
-| [ ] | T0418 | Build Yes/No response field. | Boolean answers persist without converting to ambiguous text. | T0417 |
-| [ ] | T0419 | Build multiple-choice response field. | Only allowed options are submitted. | T0418 |
-| [ ] | T0420 | Build free-text response field. | Length and required rules are enforced. | T0419 |
-| [ ] | T0421 | Build numeric response field. | Bounds and precision are validated. | T0420 |
-| [ ] | T0422 | Build date response field. | The saved value uses the documented date/time semantics. | T0421 |
-| [ ] | T0423 | Build file-upload response field. | It links an authorized uploaded evidence/file reference. | T0422 |
-| [ ] | T0424 | Build risk-rating response field. | Only configured scale values are accepted. | T0423 |
-| [ ] | T0425 | Build maturity response field. | The supported maturity scale is labeled and validated. | T0424 |
-| [ ] | T0426 | Build compliance-status response field. | Only supported assessment statuses are selectable. | T0425 |
-| [ ] | T0427 | Add response-submit action. | The submitter must own the assignment and satisfy required inputs. | T0426 |
-| [ ] | T0428 | Add reviewer response-decision action. | Only reviewers can set the reviewed result and comment. | T0427 |
-| [ ] | T0429 | Add N/A request action requiring justification. | Requesting exclusion alone does not change the scoring denominator. | T0428 |
-| [ ] | T0430 | Add N/A approve/reject action. | Only an approved request becomes an excluded requirement. | T0429 |
-| [ ] | T0431 | Build assessment review workspace. | Submitted answers and exact evidence versions appear beside reviewer actions. | T0430 |
-| [ ] | T0432 | Add assessment results-approval action. | Incomplete or unreviewed required responses block completion. | T0431 |
-| [ ] | T0433 | Add response-to-many-findings relation. | One response may reference several independent findings. | T0432 |
-| [ ] | T0434 | Build raise-finding-from-response action. | It prefills the response/control/requirement relation accurately. | T0433 |
+| [x] | T0405 | Add AssessmentTemplate and section models. | Completed: tenant-scoped draft templates and stable ordered sections are persisted in migration 0027. | T0404 |
+| [x] | T0406 | Add AssessmentQuestion model with response-type definitions. | Completed: all nine response types, ordered questions, revision and JSON constraints are represented. | T0405 |
+| [x] | T0407 | Add assessment-template create endpoint. | Completed: authorized organization managers can create empty draft templates. | T0406 |
+| [x] | T0408 | Add template-question create endpoint. | Completed: question creation validates type-specific options and constraints against a draft section. | T0407 |
+| [x] | T0409 | Build question editor. | Question text, requirement, evidence expectations and response type persist. | T0408 |
+| [x] | T0410 | Add Assessment model pinned to program/version/template snapshot. | Changing the template does not change an existing assessment. | T0409 |
+| [x] | T0411 | Add assessment-create endpoint. | Scope and assessment type are validated. | T0410 |
+| [x] | T0412 | Add assessment-list endpoint. | It is tenant scoped and paginated. | T0411 |
+| [x] | T0413 | Port assessment list to its API hook. | Opening an assessment navigates to a real detail route. | T0412 |
+| [x] | T0414 | Add assessment-assignee action. | Each question is assigned to an active eligible membership. | T0413 |
+| [x] | T0415 | Build question-assignment panel. | Assignees and due dates persist after reload. | T0414 |
+| [x] | T0416 | Add AssessmentResponse model. | Answers preserve question revision, status, submitter and attachments. | T0415 |
+| [x] | T0417 | Add response-save endpoint with discriminated validation. | Numeric/date/choice/file responses reject incompatible values. | T0416 |
+| [x] | T0418 | Build Yes/No response field. | Boolean answers persist without converting to ambiguous text. | T0417 |
+| [x] | T0419 | Build multiple-choice response field. | Only allowed options are submitted. | T0418 |
+| [x] | T0420 | Build free-text response field. | Length and required rules are enforced. | T0419 |
+| [x] | T0421 | Build numeric response field. | Bounds and precision are validated. | T0420 |
+| [x] | T0422 | Build date response field. | The saved value uses the documented date/time semantics. | T0421 |
+| [x] | T0423 | Build file-upload response field. | It links an authorized uploaded evidence/file reference. | T0422 |
+| [x] | T0424 | Build risk-rating response field. | Only configured scale values are accepted. | T0423 |
+| [x] | T0425 | Build maturity response field. | The supported maturity scale is labeled and validated. | T0424 |
+| [x] | T0426 | Build compliance-status response field. | Only supported assessment statuses are selectable. | T0425 |
+| [x] | T0427 | Add response-submit action. | The submitter must own the assignment and satisfy required inputs. | T0426 |
+| [x] | T0428 | Add reviewer response-decision action. | Only reviewers can set the reviewed result and comment. | T0427 |
+| [x] | T0429 | Add N/A request action requiring justification. | Requesting exclusion alone does not change the scoring denominator. | T0428 |
+| [x] | T0430 | Add N/A approve/reject action. | Only an approved request becomes an excluded requirement. | T0429 |
+| [x] | T0431 | Build assessment review workspace. | Submitted answers and exact evidence versions appear beside reviewer actions. | T0430 |
+| [x] | T0432 | Add assessment results-approval action. | Incomplete or unreviewed required responses block completion. | T0431 |
+| [x] | T0433 | Add response-to-many-findings relation. | One response may reference several independent findings. | T0432 |
+| [x] | T0434 | Build raise-finding-from-response action. | It prefills the response/control/requirement relation accurately. | T0433 |
 
 ### 27. Findings, remediation and CAPA actions
 
@@ -701,44 +701,44 @@ Roadmap reference: F01–F07.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0435 | Add finding assignment action. | The new owner is an active tenant membership and assignment is audited. | T0434 |
-| [ ] | T0436 | Add finding investigation transition. | Only allowed source states enter investigation. | T0435 |
-| [ ] | T0437 | Add finding corrective-plan submission action. | The proposed correction and root-cause data are retained. | T0436 |
-| [ ] | T0438 | Add finding verification-request action. | Required remediation evidence must be attached. | T0437 |
-| [ ] | T0439 | Add finding verify-and-close action. | An authorized independent reviewer must verify before closure. | T0438 |
-| [ ] | T0440 | Build finding lifecycle action panel. | The UI exposes only server-allowed actions and displays failed prerequisites. | T0439 |
-| [ ] | T0441 | Add task-to-resource links. | A related resource must belong to the same tenant and be visible to the actor. | T0440 |
-| [ ] | T0442 | Add task collaborator relation and update action. | Only permitted active memberships may collaborate. | T0441 |
-| [ ] | T0443 | Add task checklist item create action. | A new item belongs to the selected authorized task. | T0442 |
-| [ ] | T0444 | Add task checklist toggle action. | Completion persists without overwriting concurrent items. | T0443 |
-| [ ] | T0445 | Build task checklist component. | Adding/toggling items updates the real task. | T0444 |
-| [ ] | T0446 | Add task attachment action. | Only authorized clean file references can be attached. | T0445 |
-| [ ] | T0447 | Add task parent/subtask relation. | A task cannot become its own ancestor. | T0446 |
-| [ ] | T0448 | Add blocking dependency action with cycle detection. | Circular blocking chains are rejected. | T0447 |
-| [ ] | T0449 | Add task status-transition action. | Blocked/approval prerequisites cannot be bypassed by direct requests. | T0448 |
-| [ ] | T0450 | Add recurring-task schedule model and next-occurrence calculation. | Timezone and duplicate-occurrence boundaries are tested. | T0449 |
-| [ ] | T0451 | Add recurring-task creation worker. | Retry does not produce duplicate occurrences. | T0450 |
-| [ ] | T0452 | Make the existing task Kanban move action persistent. | A failed move restores the original card state. | T0451 |
-| [ ] | T0453 | Build My Tasks filter. | It uses the current identity, not a hardcoded owner. | T0452 |
-| [ ] | T0454 | Build Department Tasks filter. | Only permitted departments' tasks are returned. | T0453 |
-| [ ] | T0455 | Build overdue-task filter. | It excludes completed/cancelled tasks consistently. | T0454 |
-| [ ] | T0456 | Build task calendar view. | Dates and source task links match the list. | T0455 |
-| [ ] | T0457 | Build task timeline view. | Start/due spans and dependencies use real task data. | T0456 |
-| [ ] | T0458 | Add CAPA model linked to finding. | Containment, root cause, correction, prevention, effectiveness and verification fields persist. | T0457 |
-| [ ] | T0459 | Add CAPA create endpoint. | A related finding and owner must be authorized. | T0458 |
-| [ ] | T0460 | Add containment update endpoint. | The immediate correction is versioned. | T0459 |
-| [ ] | T0461 | Add Five Whys structured root-cause input. | All why/answer pairs survive save/reload. | T0460 |
-| [ ] | T0462 | Add Fishbone structured root-cause input. | Cause categories and branches survive save/reload. | T0461 |
-| [ ] | T0463 | Add fault-tree root-cause input. | Parent/child causes cannot form cycles. | T0462 |
-| [ ] | T0464 | Add process-mapping root-cause input. | Steps and suspected failures survive save/reload. | T0463 |
-| [ ] | T0465 | Add corrective/preventive action child records. | Each action has its own owner, deadline and status. | T0464 |
-| [ ] | T0466 | Add CAPA plan-approval action. | Implementation cannot bypass required plan approval. | T0465 |
-| [ ] | T0467 | Add CAPA action-completion endpoint. | Completion records the implementation evidence. | T0466 |
-| [ ] | T0468 | Add CAPA effectiveness-review action. | Reviewer records criteria, method, result and supporting evidence. | T0467 |
-| [ ] | T0469 | Add CAPA closure-approval action. | Failed/missing effectiveness review blocks closure. | T0468 |
-| [ ] | T0470 | Build CAPA list page. | It queries real records with owner/status/due filters. | T0469 |
-| [ ] | T0471 | Build CAPA detail and correction form. | It saves the selected CAPA's ordinary fields. | T0470 |
-| [ ] | T0472 | Build CAPA approval/verification panel. | It invokes the actual transition endpoints. | T0471 |
+| [x] | T0435 | Add finding assignment action. | The new owner is an active tenant membership and assignment is audited. | T0434 |
+| [x] | T0436 | Add finding investigation transition. | Only allowed source states enter investigation. | T0435 |
+| [x] | T0437 | Add finding corrective-plan submission action. | The proposed correction and root-cause data are retained. | T0436 |
+| [x] | T0438 | Add finding verification-request action. | Required remediation evidence must be attached. | T0437 |
+| [x] | T0439 | Add finding verify-and-close action. | An authorized independent reviewer must verify before closure. | T0438 |
+| [x] | T0440 | Build finding lifecycle action panel. | The UI exposes only server-allowed actions and displays failed prerequisites. | T0439 |
+| [x] | T0441 | Add task-to-resource links. | A related resource must belong to the same tenant and be visible to the actor. | T0440 |
+| [x] | T0442 | Add task collaborator relation and update action. | Only permitted active memberships may collaborate. | T0441 |
+| [x] | T0443 | Add task checklist item create action. | A new item belongs to the selected authorized task. | T0442 |
+| [x] | T0444 | Add task checklist toggle action. | Completion persists without overwriting concurrent items. | T0443 |
+| [x] | T0445 | Build task checklist component. | Adding/toggling items updates the real task. | T0444 |
+| [x] | T0446 | Add task attachment action. | Only authorized clean file references can be attached. | T0445 |
+| [x] | T0447 | Add task parent/subtask relation. | A task cannot become its own ancestor. | T0446 |
+| [x] | T0448 | Add blocking dependency action with cycle detection. | Circular blocking chains are rejected. | T0447 |
+| [x] | T0449 | Add task status-transition action. | Blocked/approval prerequisites cannot be bypassed by direct requests. | T0448 |
+| [x] | T0450 | Add recurring-task schedule model and next-occurrence calculation. | Timezone and duplicate-occurrence boundaries are tested. | T0449 |
+| [x] | T0451 | Add recurring-task creation worker. | Retry does not produce duplicate occurrences. | T0450 |
+| [x] | T0452 | Make the existing task Kanban move action persistent. | A failed move restores the original card state. | T0451 |
+| [x] | T0453 | Build My Tasks filter. | It uses the current identity, not a hardcoded owner. | T0452 |
+| [x] | T0454 | Build Department Tasks filter. | Only permitted departments' tasks are returned. | T0453 |
+| [x] | T0455 | Build overdue-task filter. | It excludes completed/cancelled tasks consistently. | T0454 |
+| [x] | T0456 | Build task calendar view. | Dates and source task links match the list. | T0455 |
+| [x] | T0457 | Build task timeline view. | Start/due spans and dependencies use real task data. | T0456 |
+| [x] | T0458 | Add CAPA model linked to finding. | Containment, root cause, correction, prevention, effectiveness and verification fields persist. | T0457 |
+| [x] | T0459 | Add CAPA create endpoint. | A related finding and owner must be authorized. | T0458 |
+| [x] | T0460 | Add containment update endpoint. | The immediate correction is versioned. | T0459 |
+| [x] | T0461 | Add Five Whys structured root-cause input. | All why/answer pairs survive save/reload. | T0460 |
+| [x] | T0462 | Add Fishbone structured root-cause input. | Cause categories and branches survive save/reload. | T0461 |
+| [x] | T0463 | Add fault-tree root-cause input. | Parent/child causes cannot form cycles. | T0462 |
+| [x] | T0464 | Add process-mapping root-cause input. | Steps and suspected failures survive save/reload. | T0463 |
+| [x] | T0465 | Add corrective/preventive action child records. | Each action has its own owner, deadline and status. | T0464 |
+| [x] | T0466 | Add CAPA plan-approval action. | Implementation cannot bypass required plan approval. | T0465 |
+| [x] | T0467 | Add CAPA action-completion endpoint. | Completion records the implementation evidence. | T0466 |
+| [x] | T0468 | Add CAPA effectiveness-review action. | Reviewer records criteria, method, result and supporting evidence. | T0467 |
+| [x] | T0469 | Add CAPA closure-approval action. | Failed/missing effectiveness review blocks closure. | T0468 |
+| [x] | T0470 | Build CAPA list page. | It queries real records with owner/status/due filters. | T0469 |
+| [x] | T0471 | Build CAPA detail and correction form. | It saves the selected CAPA's ordinary fields. | T0470 |
+| [x] | T0472 | Build CAPA approval/verification panel. | It invokes the actual transition endpoints. | T0471 |
 
 ### 28. Risk scoring, treatment and acceptance
 
@@ -746,24 +746,24 @@ Roadmap reference: F08–F10.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0473 | Add organization risk-scale configuration schema. | Likelihood/impact labels and thresholds have validated ranges. | T0472 |
-| [ ] | T0474 | Add risk likelihood-times-impact calculator. | All configured scale boundaries produce expected scores. | T0473 |
-| [ ] | T0475 | Add risk inherent/residual score update action. | Scores are recomputed server-side from validated inputs. | T0474 |
-| [ ] | T0476 | Add RiskControl relation and linking endpoint. | Linked controls are tenant-compatible. | T0475 |
-| [ ] | T0477 | Add risk-to-asset relation and linking endpoint. | Linked assets are tenant-compatible. | T0476 |
-| [ ] | T0478 | Add RiskAssessment history model and create action. | A reassessment preserves old likelihood/impact and reviewer data. | T0477 |
-| [ ] | T0479 | Build risk score input panel. | The user sees calculated inherent and residual values. | T0478 |
-| [ ] | T0480 | Connect the existing heatmap to configured scales. | Cell labels/counts match filtered server risk data. | T0479 |
-| [ ] | T0481 | Add RiskTreatment model. | Option, owner, budget, resources, dates, criteria and residual target persist. | T0480 |
-| [ ] | T0482 | Add treatment-create endpoint. | All four treatment options are supported. | T0481 |
-| [ ] | T0483 | Add treatment-update endpoint. | Only authorized owners/managers can edit the plan. | T0482 |
-| [ ] | T0484 | Build treatment plan form. | It saves actions, budget, dates and success criteria. | T0483 |
-| [ ] | T0485 | Add treatment-to-task/evidence links. | Linked resources are scoped and remain traceable. | T0484 |
-| [ ] | T0486 | Add RiskAcceptance request model and submit action. | A justification and expiration/review date are required. | T0485 |
-| [ ] | T0487 | Add risk-acceptance approve/reject action. | The configured acceptance authority makes the decision. | T0486 |
-| [ ] | T0488 | Build risk acceptance review panel. | It displays risk score, rationale and expiry before the decision. | T0487 |
-| [ ] | T0489 | Add risk-acceptance expiration job. | Expired acceptance triggers review and ceases to appear current. | T0488 |
-| [ ] | T0490 | Add risk-review reminder job. | One reminder is created per configured risk-review window. | T0489 |
+| [x] | T0473 | Add organization risk-scale configuration schema. | Likelihood/impact labels and thresholds have validated ranges. | T0472 |
+| [x] | T0474 | Add risk likelihood-times-impact calculator. | All configured scale boundaries produce expected scores. | T0473 |
+| [x] | T0475 | Add risk inherent/residual score update action. | Scores are recomputed server-side from validated inputs. | T0474 |
+| [x] | T0476 | Add RiskControl relation and linking endpoint. | Linked controls are tenant-compatible. | T0475 |
+| [x] | T0477 | Add risk-to-asset relation and linking endpoint. | Linked assets are tenant-compatible. | T0476 |
+| [x] | T0478 | Add RiskAssessment history model and create action. | A reassessment preserves old likelihood/impact and reviewer data. | T0477 |
+| [x] | T0479 | Build risk score input panel. | The user sees calculated inherent and residual values. | T0478 |
+| [x] | T0480 | Connect the existing heatmap to configured scales. | Cell labels/counts match filtered server risk data. | T0479 |
+| [x] | T0481 | Add RiskTreatment model. | Option, owner, budget, resources, dates, criteria and residual target persist. | T0480 |
+| [x] | T0482 | Add treatment-create endpoint. | All four treatment options are supported. | T0481 |
+| [x] | T0483 | Add treatment-update endpoint. | Only authorized owners/managers can edit the plan. | T0482 |
+| [x] | T0484 | Build treatment plan form. | It saves actions, budget, dates and success criteria. | T0483 |
+| [x] | T0485 | Add treatment-to-task/evidence links. | Linked resources are scoped and remain traceable. | T0484 |
+| [x] | T0486 | Add RiskAcceptance request model and submit action. | A justification and expiration/review date are required. | T0485 |
+| [x] | T0487 | Add risk-acceptance approve/reject action. | The configured acceptance authority makes the decision. | T0486 |
+| [x] | T0488 | Build risk acceptance review panel. | It displays risk score, rationale and expiry before the decision. | T0487 |
+| [x] | T0489 | Add risk-acceptance expiration job. | Expired acceptance triggers review and ceases to appear current. | T0488 |
+| [x] | T0490 | Add risk-review reminder job. | One reminder is created per configured risk-review window. | T0489 |
 
 ### 29. Policy content and acknowledgments
 
@@ -771,16 +771,16 @@ Roadmap reference: G01–G04.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0491 | Add PolicyVersion content model. | Published versions retain immutable content and metadata. | T0490 |
-| [ ] | T0492 | Add draft policy-content save endpoint. | Content schema is validated and concurrent edits are rejected. | T0491 |
-| [ ] | T0493 | Add server-side rich-text sanitization. | Stored script/unsafe URL payloads cannot execute in policy rendering. | T0492 |
-| [ ] | T0494 | Add TipTap to the policy editor route. | Basic rich text saves and reloads through the real API. | T0493 |
-| [ ] | T0495 | Add policy-template create endpoint. | A reusable template is tenant/global scoped appropriately. | T0494 |
-| [ ] | T0496 | Add policy create-from-template action. | It creates an independent editable draft. | T0495 |
-| [ ] | T0497 | Add policy-to-control link endpoint. | Links require compatible tenant scope. | T0496 |
-| [ ] | T0498 | Add policy risk/framework links. | Linked records are authorized and framework versions are explicit. | T0497 |
-| [ ] | T0499 | Add policy submit-for-review action. | A draft becomes reviewable by the configured approver. | T0498 |
-| [ ] | T0500 | Add policy revision-request action. | Reviewer comments return the document to a revision state. | T0499 |
+| [x] | T0491 | Add PolicyVersion content model. | Published versions retain immutable content and metadata. | T0490 |
+| [x] | T0492 | Add draft policy-content save endpoint. | Content schema is validated and concurrent edits are rejected. | T0491 |
+| [x] | T0493 | Add server-side rich-text sanitization. | Stored script/unsafe URL payloads cannot execute in policy rendering. | T0492 |
+| [x] | T0494 | Add TipTap to the policy editor route. | Basic rich text saves and reloads through the real API. | T0493 |
+| [x] | T0495 | Add policy-template create endpoint. | A reusable template is tenant/global scoped appropriately. | T0494 |
+| [x] | T0496 | Add policy create-from-template action. | It creates an independent editable draft. | T0495 |
+| [x] | T0497 | Add policy-to-control link endpoint. | Links require compatible tenant scope. | T0496 |
+| [x] | T0498 | Add policy risk/framework links. | Linked records are authorized and framework versions are explicit. | T0497 |
+| [x] | T0499 | Add policy submit-for-review action. | A draft becomes reviewable by the configured approver. | T0498 |
+| [x] | T0500 | Add policy revision-request action. | Reviewer comments return the document to a revision state. | T0499 |
 | [ ] | T0501 | Add policy approval action. | Only the designated authorized approver can approve the version. | T0500 |
 | [ ] | T0502 | Add policy publish action. | Unapproved versions cannot publish. | T0501 |
 | [ ] | T0503 | Add policy supersede action. | The new published version identifies the prior one. | T0502 |

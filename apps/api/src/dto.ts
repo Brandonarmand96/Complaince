@@ -293,7 +293,9 @@ export class FindingCreateDto {
  @IsIn(findingSeverities) severity!:typeof findingSeverities[number];
  @IsOptional() @IsString() @Length(1,4000) impact?:string|null;
  @IsUUID('4') ownerMembershipId!:string;
+ @IsOptional() @IsDateString({strict:true}) startDate?:string|null;
  @IsOptional() @IsDateString({strict:true}) dueDate?:string|null;
+ @IsOptional() @IsUUID('4') departmentId?:string|null;
  @IsOptional() @IsString() @Length(1,8000) managementResponse?:string|null;
 }
 export class FindingPatchDto {
@@ -304,7 +306,9 @@ export class FindingPatchDto {
  @IsOptional() @IsIn(findingSeverities) severity?:typeof findingSeverities[number];
  @IsOptional() @IsString() @Length(1,4000) impact?:string|null;
  @IsOptional() @IsUUID('4') ownerMembershipId?:string;
+ @IsOptional() @IsDateString({strict:true}) startDate?:string|null;
  @IsOptional() @IsDateString({strict:true}) dueDate?:string|null;
+ @IsOptional() @IsUUID('4') departmentId?:string|null;
  @IsOptional() @IsString() @Length(1,8000) managementResponse?:string|null;
 }
 export const taskTypes=['REMEDIATION','REVIEW','EVIDENCE','IMPLEMENTATION','OTHER'] as const;
@@ -383,3 +387,39 @@ export class EvidenceRefreshDto {@IsUUID('4') fileId!:string}
 export class EvidenceReviewDto {@IsInt() @Min(1) evidenceVersion!:number;@IsIn(['APPROVED','REJECTED']) decision!:'APPROVED'|'REJECTED';@IsBoolean() authenticity!:boolean;@IsBoolean() relevance!:boolean;@IsBoolean() completeness!:boolean;@IsBoolean() accuracy!:boolean;@IsBoolean() timeliness!:boolean;@IsBoolean() integrity!:boolean;@IsBoolean() sufficiency!:boolean;@IsOptional() @IsString() @Length(1,4000) comment?:string}
 export class EvidenceRequestDto {@IsUUID('4') assigneeMembershipId!:string;@IsUUID('4') controlImplementationId!:string;@IsString() @Length(2,2000) description!:string;@IsDateString({strict:true}) dueDate!:string}
 export class EvidenceFulfillDto {@IsUUID('4') evidenceId!:string}
+export class AssessmentTemplateCreateDto {@Transform(({value}:{value:unknown})=>typeof value==='string'?value.trim():value) @IsString() @Length(2,160) name!:string;@IsOptional() @IsString() @Length(1,2000) description?:string}
+export class AssessmentSectionCreateDto {@IsString() @Length(1,240) title!:string;@IsOptional() @IsString() @Length(1,2000) description?:string;@IsInt() @Min(0) position!:number}
+export class AssessmentQuestionCreateDto {@IsUUID('4') sectionId!:string;@IsString() @Length(1,4000) text!:string;@IsOptional() @IsString() @Length(1,4000) description?:string;@IsBoolean() required!:boolean;@IsBoolean() evidenceExpected!:boolean;@IsIn(['YES_NO','MULTIPLE_CHOICE','FREE_TEXT','NUMERIC','DATE','FILE_UPLOAD','RISK_RATING','MATURITY','COMPLIANCE_STATUS']) responseType!:'YES_NO'|'MULTIPLE_CHOICE'|'FREE_TEXT'|'NUMERIC'|'DATE'|'FILE_UPLOAD'|'RISK_RATING'|'MATURITY'|'COMPLIANCE_STATUS';@IsOptional() @IsObject() constraints?:Record<string,unknown>;@IsInt() @Min(0) position!:number}
+export class AssessmentCreateDto {@IsUUID('4') programId!:string;@IsUUID('4') templateId!:string;@IsString() @Length(2,240) name!:string;@IsIn(['INTERNAL','EXTERNAL','SELF','CERTIFICATION','READINESS']) type!:string;@IsObject() scope!:Record<string,unknown>}
+export class AssessmentAssignmentDto {@IsUUID('4') questionId!:string;@IsUUID('4') assigneeMembershipId!:string;@IsOptional() @IsDateString({strict:true}) dueDate?:string}
+export class AssessmentResponseSaveDto {@IsUUID('4') questionId!:string;@IsOptional() value!:unknown}
+export class AssessmentDecisionDto {@IsIn(['APPROVED','REJECTED']) decision!:'APPROVED'|'REJECTED';@IsOptional() @IsString() @Length(1,4000) comment?:string}
+export class AssessmentNaRequestDto {@IsString() @Length(2,4000) justification!:string}
+export class AssessmentFindingLinkDto {@IsUUID('4') findingId!:string}
+export class FindingAssignDto {@IsUUID('4') membershipId!:string}
+export class FindingPlanDto {@IsString() @Length(2,8000) rootCause!:string;@IsString() @Length(2,8000) correctivePlan!:string}
+export class ResourceIdDto {@IsUUID('4') resourceId!:string}
+export class TaskResourceDto {@IsIn(['FINDING','CONTROL','EVIDENCE','ASSESSMENT','RISK','VENDOR','ASSET']) resourceType!:string;@IsUUID('4') resourceId!:string}
+export class TaskCollaboratorsDto {@IsArray() @ArrayUnique() @IsUUID('4',{each:true}) membershipIds!:string[]}
+export class TaskChecklistCreateDto {@IsString() @Length(1,500) text!:string}
+export class TaskChecklistToggleDto {@IsBoolean() completed!:boolean;@IsInt() @Min(1) version!:number}
+export class TaskParentDto {@IsOptional() @IsUUID('4') parentTaskId!:string|null}
+export class TaskStatusDto {@IsIn(['TODO','IN_PROGRESS','BLOCKED','COMPLETED','CANCELED']) status!:'TODO'|'IN_PROGRESS'|'BLOCKED'|'COMPLETED'|'CANCELED'}
+export class TaskScheduleDto {@IsIn(['DAILY','WEEKLY','MONTHLY']) frequency!:'DAILY'|'WEEKLY'|'MONTHLY';@IsInt() @Min(1) interval!:number;@IsString() @Length(1,100) timezone!:string;@Matches(/^([01]\d|2[0-3]):[0-5]\d$/) localTime!:string}
+export class CapaCreateDto {@IsUUID('4') findingId!:string;@IsUUID('4') ownerMembershipId!:string;@IsString() @Length(2,240) title!:string;@IsOptional() @IsDateString({strict:true}) dueDate?:string}
+export class CapaContainmentDto {@IsString() @Length(2,8000) containment!:string;@IsInt() @Min(1) version!:number}
+export class CapaRootCauseDto {@IsIn(['FIVE_WHYS','FISHBONE','FAULT_TREE','PROCESS_MAP']) method!:'FIVE_WHYS'|'FISHBONE'|'FAULT_TREE'|'PROCESS_MAP';@IsObject() data!:Record<string,unknown>}
+export class CapaActionDto {@IsIn(['CORRECTIVE','PREVENTIVE']) kind!:string;@IsString() @Length(2,4000) description!:string;@IsUUID('4') ownerMembershipId!:string;@IsDateString({strict:true}) dueDate!:string}
+export class CapaEffectivenessDto {@IsString() @Length(2,4000) criteria!:string;@IsString() @Length(2,4000) method!:string;@IsIn(['EFFECTIVE','INEFFECTIVE']) result!:'EFFECTIVE'|'INEFFECTIVE';@IsOptional() @IsUUID('4') evidenceId?:string}
+export class RiskScaleDto {@IsArray() likelihood!:Array<{value:number;label:string}>;@IsArray() impact!:Array<{value:number;label:string}>;@IsObject() thresholds!:Record<string,unknown>;@IsOptional() @IsUUID('4') acceptanceAuthorityMembershipId?:string;@IsInt() @Min(1) @Max(365) reviewReminderDays!:number}
+export class RiskScoreDto {@IsInt() @Min(1) @Max(10) inherentLikelihood!:number;@IsInt() @Min(1) @Max(10) inherentImpact!:number;@IsInt() @Min(1) @Max(10) residualLikelihood!:number;@IsInt() @Min(1) @Max(10) residualImpact!:number;@IsOptional() @IsString() @Length(1,4000) notes?:string}
+export class RiskLinkDto {@IsIn(['CONTROL','ASSET']) type!:'CONTROL'|'ASSET';@IsUUID('4') resourceId!:string}
+export class RiskTreatmentDto {@IsIn(['MITIGATE','TRANSFER','AVOID','ACCEPT']) option!:string;@IsUUID('4') ownerMembershipId!:string;@IsOptional() @Min(0) budget?:number;@IsOptional() @IsArray() resources?:unknown[];@IsOptional() @IsDateString({strict:true}) startDate?:string;@IsOptional() @IsDateString({strict:true}) dueDate?:string;@IsString() @Length(2,4000) successCriteria!:string;@IsOptional() @IsInt() @Min(1) residualTarget?:number;@IsOptional() @IsArray() actions?:unknown[]}
+export class RiskTreatmentPatchDto {@IsInt() @Min(1) version!:number;@IsOptional() @IsIn(['MITIGATE','TRANSFER','AVOID','ACCEPT']) option?:string;@IsOptional() @Min(0) budget?:number;@IsOptional() @IsArray() resources?:unknown[];@IsOptional() @IsDateString({strict:true}) startDate?:string;@IsOptional() @IsDateString({strict:true}) dueDate?:string;@IsOptional() @IsString() @Length(2,4000) successCriteria?:string;@IsOptional() @IsInt() @Min(1) residualTarget?:number;@IsOptional() @IsArray() actions?:unknown[]}
+export class RiskTreatmentLinkDto {@IsIn(['TASK','EVIDENCE']) type!:'TASK'|'EVIDENCE';@IsUUID('4') resourceId!:string}
+export class RiskAcceptanceDto {@IsString() @Length(2,4000) justification!:string;@IsDateString({strict:true}) reviewDate!:string;@IsDateString({strict:true}) expiresAt!:string}
+export class PolicyContentDto {@IsObject() content!:Record<string,unknown>;@IsInt() @Min(0) revision!:number}
+export class PolicyTemplateDto {@IsString() @Length(2,160) name!:string;@IsOptional() @IsString() @Length(1,2000) description?:string;@IsObject() content!:Record<string,unknown>;@IsIn(['TENANT','GLOBAL']) scope!:'TENANT'|'GLOBAL'}
+export class PolicyFromTemplateDto {@IsString() @Length(1,80) number!:string;@IsString() @Length(2,240) title!:string;@IsString() @Length(2,120) category!:string;@IsUUID('4') ownerMembershipId!:string;@IsOptional() @IsUUID('4') approverMembershipId?:string;@IsIn(informationClassifications) classification!:string}
+export class PolicyContentLinkDto {@IsIn(['CONTROL','RISK','FRAMEWORK']) type!:'CONTROL'|'RISK'|'FRAMEWORK';@IsUUID('4') resourceId!:string}
+export class RevisionRequestDto {@IsString() @Length(2,4000) comment!:string}

@@ -7,6 +7,8 @@ import { deliverOutboxBatch, validateDomainEvent } from '@complyos/runtime/gover
 import { controlWorkflowStore } from '@complyos/runtime/control-workflows';
 import { processFileScans } from '@complyos/runtime/files';
 import { scheduleEvidenceReminders } from '@complyos/runtime/evidence';
+import { createRecurringTaskOccurrences } from '@complyos/runtime/tasks';
+import { expireRiskAcceptances, scheduleRiskReviewReminders } from '@complyos/runtime/risk-workflows';
 import { loadEnvironment } from './config.js';
 const logger = createLogger();
 async function main() {
@@ -43,6 +45,7 @@ async function main() {
   const retestTimer = setInterval(() => { void scheduleRetests(); }, 60 * 60 * 1000);
   const scanFiles=async()=>{try{await processFileScans(db,env.files)}catch{logger.error('Could not process quarantined file scans. Will retry.')}};await scanFiles();const fileScanTimer=setInterval(()=>{void scanFiles()},10000);
   const remindEvidence=async()=>{try{const rows=await scheduleEvidenceReminders(db);if(rows.length)logger.info({count:rows.length},'Evidence expiration reminders scheduled.')}catch{logger.error('Could not schedule evidence reminders.')}};await remindEvidence();const evidenceReminderTimer=setInterval(()=>{void remindEvidence()},6*60*60*1000);
+  const runDomainSchedules=async()=>{try{const[tasks,expired,reminders]=await Promise.all([createRecurringTaskOccurrences(db),expireRiskAcceptances(db),scheduleRiskReviewReminders(db)]);if(tasks.length||expired.length||reminders.length)logger.info({tasks:tasks.length,expiredAcceptances:expired.length,riskReminders:reminders.length},'Scheduled domain work processed.')}catch{logger.error('Could not process recurring tasks and risk review schedules.')}};await runDomainSchedules();const domainScheduleTimer=setInterval(()=>{void runDomainSchedules()},60*60*1000);
   logger.info('ComplyOS worker started.');
   let closing = false;
   const shutdown = async () => {
@@ -53,6 +56,7 @@ async function main() {
     clearInterval(retestTimer);
     clearInterval(fileScanTimer);
     clearInterval(evidenceReminderTimer);
+    clearInterval(domainScheduleTimer);
     const deadline = setTimeout(() => process.exit(1), 10000);
     deadline.unref();
     await consumer.close();
