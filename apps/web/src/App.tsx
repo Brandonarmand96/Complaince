@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -76,7 +77,25 @@ import { CapasPage } from '@/pages/CapasPage';
 import { CapaDetailPage } from '@/pages/CapaDetailPage';
 import { RiskAcceptancePage } from '@/pages/RiskAcceptancePage';
 import { PolicyContentPage } from '@/pages/PolicyContentPage';
+import { PolicyVersionReviewPage } from '@/pages/PolicyVersionReviewPage';
+import { PolicyReadPage } from '@/pages/PolicyReadPage';
+import { VendorPortalPage } from '@/pages/VendorPortalPage';
+import { VendorAssessmentPage } from '@/pages/VendorAssessmentPage';
+import { VendorQuestionnaireTemplatePage } from '@/pages/VendorQuestionnaireTemplatePage';
+import { EmployeeCompliancePage } from '@/pages/EmployeeCompliancePage';
+import { AuditWorkspacePage } from '@/pages/AuditWorkspacePage';
+import { ExternalAuditorPage } from '@/pages/ExternalAuditorPage';
+import { ComplianceCalendarPage } from '@/pages/ComplianceCalendarPage';
+import { RoleDashboardsPage } from '@/pages/RoleDashboardsPage';
+import { AuditTestPage } from '@/pages/AuditTestPage';
+import { NotificationsPage } from '@/pages/NotificationsPage';
+import { NotificationPreferencesPage } from '@/pages/NotificationPreferencesPage';
+import { SearchPage } from '@/pages/SearchPage';
+import { ReportsPage } from '@/pages/ReportsPage';
+import { ImportPage } from '@/pages/ImportPage';
+import { ExportsPage } from '@/pages/ExportsPage';
 function ProtectedShell() { const { user, loading } = useAuth(); if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Restoring your session…</div>; return user ? <AppShell /> : <Navigate to="/login" replace />; }
+function ProtectedStandalone({children}:{children:ReactNode}){const{user,loading}=useAuth();if(loading)return <p>Restoring session…</p>;return user?children:<Navigate to="/login" replace/>}
 
 export function App() {
   return (
@@ -89,6 +108,7 @@ export function App() {
         <Route path="reset-password" element={<NewPasswordPage />} />
         <Route path="accept-invitation" element={<InvitationAcceptancePage />} />
         <Route path="mfa-challenge" element={<MfaChallengePage />} />
+        <Route path="external-auditor" element={<ProtectedStandalone><ExternalAuditorPage/></ProtectedStandalone>} />
         <Route element={<ProtectedShell />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
@@ -152,6 +172,16 @@ export function App() {
           <Route path="audits/new" element={<AuditFormPage mode="create" />} />
           <Route path="audits/:id" element={<AuditDetailPage />} />
           <Route path="audits/:id/edit" element={<AuditFormPage mode="edit" />} />
+          <Route path="audits/:id/workspace" element={<AuditWorkspacePage />} />
+          <Route path="audit-tests/:id" element={<AuditTestPage />} />
+          <Route path="compliance-calendar" element={<ComplianceCalendarPage />} />
+          <Route path="role-dashboards" element={<RoleDashboardsPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="settings/notifications" element={<NotificationPreferencesPage />} />
+          <Route path="search" element={<SearchPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="imports" element={<ImportPage />} />
+          <Route path="exports" element={<ExportsPage />} />
           <Route path="users" element={<UserDirectoryPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="settings/roles" element={<RolesPage />} />
@@ -166,6 +196,13 @@ export function App() {
           <Route path="capas/:id" element={<CapaDetailPage />} />
           <Route path="risk-acceptances/:id" element={<RiskAcceptancePage />} />
           <Route path="policies/:id/content" element={<PolicyContentPage />} />
+          <Route path="policy-versions/:id/review" element={<PolicyVersionReviewPage />} />
+          <Route path="policy-versions/:id/read" element={<PolicyReadPage />} />
+          <Route path="vendor-portal" element={<VendorPortalPage />} />
+          <Route path="vendor-portal/assessments/:id" element={<VendorAssessmentPage />} />
+          <Route path="vendor-questionnaire-templates/new" element={<VendorQuestionnaireTemplatePage />} />
+          <Route path="vendor-questionnaire-templates/:id" element={<VendorQuestionnaireTemplatePage />} />
+          <Route path="my/compliance" element={<EmployeeCompliancePage />} />
           <Route path="controls" element={<ControlsPage />} />
           <Route path="controls/new" element={<ControlFormPage mode="create" />} />
           <Route path="controls/:id" element={<ControlDetailPage />} />

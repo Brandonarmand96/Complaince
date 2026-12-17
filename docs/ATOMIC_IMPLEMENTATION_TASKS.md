@@ -781,23 +781,23 @@ Roadmap reference: G01–G04.
 | [x] | T0498 | Add policy risk/framework links. | Linked records are authorized and framework versions are explicit. | T0497 |
 | [x] | T0499 | Add policy submit-for-review action. | A draft becomes reviewable by the configured approver. | T0498 |
 | [x] | T0500 | Add policy revision-request action. | Reviewer comments return the document to a revision state. | T0499 |
-| [ ] | T0501 | Add policy approval action. | Only the designated authorized approver can approve the version. | T0500 |
-| [ ] | T0502 | Add policy publish action. | Unapproved versions cannot publish. | T0501 |
-| [ ] | T0503 | Add policy supersede action. | The new published version identifies the prior one. | T0502 |
-| [ ] | T0504 | Add policy archive action. | Archiving preserves published history and acknowledgments. | T0503 |
-| [ ] | T0505 | Add policy version comparison endpoint. | It compares authorized versions without changing content. | T0504 |
-| [ ] | T0506 | Build policy version comparison view. | Added/removed content is distinguishable. | T0505 |
-| [ ] | T0507 | Add tracked-change records for policy edits. | Each proposed change records author, range/content and decision state. | T0506 |
-| [ ] | T0508 | Build tracked-change accept/reject action. | Authorized editors can apply one change without silently accepting others. | T0507 |
-| [ ] | T0509 | Attach scoped comment threads to policy versions. | Comments stay attached to the version reviewed. | T0508 |
-| [ ] | T0510 | Add PolicyAcknowledgment model. | Version, employee, statement, timestamp, IP and device are stored. | T0509 |
-| [ ] | T0511 | Add policy-acknowledge endpoint. | An employee can acknowledge only an accessible published version. | T0510 |
-| [ ] | T0512 | Build employee policy-read/acknowledge page. | The statement confirms the exact displayed version. | T0511 |
-| [ ] | T0513 | Add significant-change re-acknowledgment generation. | Existing acknowledgments do not satisfy a newly required version. | T0512 |
-| [ ] | T0514 | Build acknowledgment progress table. | Required/completed counts reconcile with employee/version records. | T0513 |
-| [ ] | T0515 | Add policy periodic-review job. | Due policies create the configured review request. | T0514 |
-| [ ] | T0516 | Add policy PDF export endpoint. | It renders the requested authorized version. | T0515 |
-| [ ] | T0517 | Add policy Word export endpoint. | The generated document contains the selected version's content. | T0516 |
+| [x] | T0501 | Add policy approval action. | Only the designated authorized approver can approve the version. | T0500 |
+| [x] | T0502 | Add policy publish action. | Unapproved versions cannot publish. | T0501 |
+| [x] | T0503 | Add policy supersede action. | The new published version identifies the prior one. | T0502 |
+| [x] | T0504 | Add policy archive action. | Archiving preserves published history and acknowledgments. | T0503 |
+| [x] | T0505 | Add policy version comparison endpoint. | It compares authorized versions without changing content. | T0504 |
+| [x] | T0506 | Build policy version comparison view. | Added/removed content is distinguishable. | T0505 |
+| [x] | T0507 | Add tracked-change records for policy edits. | Each proposed change records author, range/content and decision state. | T0506 |
+| [x] | T0508 | Build tracked-change accept/reject action. | Authorized editors can apply one change without silently accepting others. | T0507 |
+| [x] | T0509 | Attach scoped comment threads to policy versions. | Comments stay attached to the version reviewed. | T0508 |
+| [x] | T0510 | Add PolicyAcknowledgment model. | Version, employee, statement, timestamp, IP and device are stored. | T0509 |
+| [x] | T0511 | Add policy-acknowledge endpoint. | An employee can acknowledge only an accessible published version. | T0510 |
+| [x] | T0512 | Build employee policy-read/acknowledge page. | The statement confirms the exact displayed version. | T0511 |
+| [x] | T0513 | Add significant-change re-acknowledgment generation. | Existing acknowledgments do not satisfy a newly required version. | T0512 |
+| [x] | T0514 | Build acknowledgment progress table. | Required/completed counts reconcile with employee/version records. | T0513 |
+| [x] | T0515 | Add policy periodic-review job. | Due policies create the configured review request. | T0514 |
+| [x] | T0516 | Add policy PDF export endpoint. | It renders the requested authorized version. | T0515 |
+| [x] | T0517 | Add policy Word export endpoint. | The generated document contains the selected version's content. | T0516 |
 
 ### 30. Asset relations and vendor due diligence
 
@@ -805,37 +805,37 @@ Roadmap reference: G05–G10.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0518 | Add asset lifecycle-transition action. | All requested lifecycle states follow explicit allowed transitions. | T0517 |
-| [ ] | T0519 | Build asset lifecycle selector. | It invokes the transition API and shows invalid-transition errors. | T0518 |
-| [ ] | T0520 | Add AssetRelationship model. | Relationship type and source/target asset IDs are explicit. | T0519 |
-| [ ] | T0521 | Add asset relationship-create endpoint. | Cross-tenant and invalid self-links are rejected. | T0520 |
-| [ ] | T0522 | Build asset relationship panel. | Hosted-on/located-in/connected-to relations show the correct endpoints. | T0521 |
-| [ ] | T0523 | Add vendor classification rules and calculator. | Criticality is explainable from data, access and dependency inputs. | T0522 |
-| [ ] | T0524 | Add vendor classification update action. | The stored tier includes the calculated reason and rule version. | T0523 |
-| [ ] | T0525 | Add VendorQuestionnaireTemplate model. | Questions, evidence requests and scoring definitions are versioned. | T0524 |
-| [ ] | T0526 | Add vendor-questionnaire template editor. | A custom questionnaire can be saved and reopened. | T0525 |
-| [ ] | T0527 | Add VendorAssessment instance-create endpoint. | The instance preserves its template version and vendor. | T0526 |
-| [ ] | T0528 | Add vendor response-save endpoint. | Only the invited vendor membership can answer its assigned questionnaire. | T0527 |
-| [ ] | T0529 | Build vendor questionnaire response page. | Each answer persists to the real assessment. | T0528 |
-| [ ] | T0530 | Add vendor document-request endpoint. | Requests identify document type, deadline and selected vendor. | T0529 |
-| [ ] | T0531 | Add VendorDocument model and upload-link action. | Contracts/certificates/etc. use protected file records. | T0530 |
-| [ ] | T0532 | Build vendor document list/upload panel. | Users see only the selected authorized vendor's documents. | T0531 |
-| [ ] | T0533 | Add vendor assessment scoring function. | Scores derive from submitted responses and configured weights. | T0532 |
-| [ ] | T0534 | Add vendor assessment reviewer-decision action. | Comments and score overrides preserve reviewer reasons. | T0533 |
-| [ ] | T0535 | Add vendor finding/remediation-request action. | Requests link back to the assessment and vendor. | T0534 |
-| [ ] | T0536 | Build restricted vendor portal shell. | No internal administration navigation or unauthorized data is returned. | T0535 |
-| [ ] | T0537 | Add contract-expiration reminder. | The event references the affected contract and configured warning window. | T0536 |
-| [ ] | T0538 | Add certificate-expiration reminder. | Expired certificates are not shown as current certification. | T0537 |
-| [ ] | T0539 | Add insurance-expiration reminder. | One alert is created per expiration window. | T0538 |
-| [ ] | T0540 | Add assessment-renewal reminder. | The due assessment request is linked to the vendor. | T0539 |
-| [ ] | T0541 | Add SLA-review reminder. | The designated owner receives the scheduled review action. | T0540 |
-| [ ] | T0542 | Add employee training-assignment model. | Employee, training item, due date and completion evidence are stored. | T0541 |
-| [ ] | T0543 | Add training-completion endpoint. | Employees can complete only their own assignments. | T0542 |
-| [ ] | T0544 | Build employee training list/completion action. | Completion remains visible after reload. | T0543 |
-| [ ] | T0545 | Add employee compliance-questionnaire assignment relation. | Assigned questionnaires use the existing question/response engine. | T0544 |
-| [ ] | T0546 | Build employee assigned-questionnaire list. | It excludes other employees' private assignments. | T0545 |
-| [ ] | T0547 | Add employee incident/risk-submission endpoint. | Reports preserve reporter visibility and route to an authorized reviewer. | T0546 |
-| [ ] | T0548 | Build employee incident/risk report form. | Submission creates a real reviewable record. | T0547 |
+| [x] | T0518 | Add asset lifecycle-transition action. | All requested lifecycle states follow explicit allowed transitions. | T0517 |
+| [x] | T0519 | Build asset lifecycle selector. | It invokes the transition API and shows invalid-transition errors. | T0518 |
+| [x] | T0520 | Add AssetRelationship model. | Relationship type and source/target asset IDs are explicit. | T0519 |
+| [x] | T0521 | Add asset relationship-create endpoint. | Cross-tenant and invalid self-links are rejected. | T0520 |
+| [x] | T0522 | Build asset relationship panel. | Hosted-on/located-in/connected-to relations show the correct endpoints. | T0521 |
+| [x] | T0523 | Add vendor classification rules and calculator. | Criticality is explainable from data, access and dependency inputs. | T0522 |
+| [x] | T0524 | Add vendor classification update action. | The stored tier includes the calculated reason and rule version. | T0523 |
+| [x] | T0525 | Add VendorQuestionnaireTemplate model. | Questions, evidence requests and scoring definitions are versioned. | T0524 |
+| [x] | T0526 | Add vendor-questionnaire template editor. | A custom questionnaire can be saved and reopened. | T0525 |
+| [x] | T0527 | Add VendorAssessment instance-create endpoint. | The instance preserves its template version and vendor. | T0526 |
+| [x] | T0528 | Add vendor response-save endpoint. | Only the invited vendor membership can answer its assigned questionnaire. | T0527 |
+| [x] | T0529 | Build vendor questionnaire response page. | Each answer persists to the real assessment. | T0528 |
+| [x] | T0530 | Add vendor document-request endpoint. | Requests identify document type, deadline and selected vendor. | T0529 |
+| [x] | T0531 | Add VendorDocument model and upload-link action. | Contracts/certificates/etc. use protected file records. | T0530 |
+| [x] | T0532 | Build vendor document list/upload panel. | Users see only the selected authorized vendor's documents. | T0531 |
+| [x] | T0533 | Add vendor assessment scoring function. | Scores derive from submitted responses and configured weights. | T0532 |
+| [x] | T0534 | Add vendor assessment reviewer-decision action. | Comments and score overrides preserve reviewer reasons. | T0533 |
+| [x] | T0535 | Add vendor finding/remediation-request action. | Requests link back to the assessment and vendor. | T0534 |
+| [x] | T0536 | Build restricted vendor portal shell. | No internal administration navigation or unauthorized data is returned. | T0535 |
+| [x] | T0537 | Add contract-expiration reminder. | The event references the affected contract and configured warning window. | T0536 |
+| [x] | T0538 | Add certificate-expiration reminder. | Expired certificates are not shown as current certification. | T0537 |
+| [x] | T0539 | Add insurance-expiration reminder. | One alert is created per expiration window. | T0538 |
+| [x] | T0540 | Add assessment-renewal reminder. | The due assessment request is linked to the vendor. | T0539 |
+| [x] | T0541 | Add SLA-review reminder. | The designated owner receives the scheduled review action. | T0540 |
+| [x] | T0542 | Add employee training-assignment model. | Employee, training item, due date and completion evidence are stored. | T0541 |
+| [x] | T0543 | Add training-completion endpoint. | Employees can complete only their own assignments. | T0542 |
+| [x] | T0544 | Build employee training list/completion action. | Completion remains visible after reload. | T0543 |
+| [x] | T0545 | Add employee compliance-questionnaire assignment relation. | Assigned questionnaires use the existing question/response engine. | T0544 |
+| [x] | T0546 | Build employee assigned-questionnaire list. | It excludes other employees' private assignments. | T0545 |
+| [x] | T0547 | Add employee incident/risk-submission endpoint. | Reports preserve reporter visibility and route to an authorized reviewer. | T0546 |
+| [x] | T0548 | Build employee incident/risk report form. | Submission creates a real reviewable record. | T0547 |
 
 ### 31. Audit workspace and temporary auditor access
 
@@ -843,27 +843,27 @@ Roadmap reference: H01–H04.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0549 | Add audit team/auditee membership relations. | Audit roles reference authorized members. | T0548 |
-| [ ] | T0550 | Add audit team-assignment endpoint. | Assignment cannot reference a foreign tenant membership. | T0549 |
-| [ ] | T0551 | Add audit scope-approval action. | Testing cannot bypass required scope approval. | T0550 |
-| [ ] | T0552 | Add AuditRequest evidence-request model and endpoint. | Requests have owner, deadline and scoped control references. | T0551 |
-| [ ] | T0553 | Build audit evidence-request panel. | Requested and received evidence are linked to the audit. | T0552 |
-| [ ] | T0554 | Add audit interview schedule model and create endpoint. | Attendees, date/time and notes persist. | T0553 |
-| [ ] | T0555 | Build audit interview scheduler. | Saved times use the organization's timezone correctly. | T0554 |
-| [ ] | T0556 | Add AuditTest model. | Method, sample, evidence versions, interview notes, result, exception and conclusion persist. | T0555 |
-| [ ] | T0557 | Add audit-test create endpoint. | Selected controls/evidence belong to the authorized scope. | T0556 |
-| [ ] | T0558 | Add audit-test result update endpoint. | Results preserve concurrency/history and examiner identity. | T0557 |
-| [ ] | T0559 | Build audit-test form. | An auditor can record samples, results and conclusions. | T0558 |
-| [ ] | T0560 | Add raise-finding-from-audit-test action. | The finding retains test/control/evidence references. | T0559 |
-| [ ] | T0561 | Add audit management-response endpoint. | Authorized auditees can respond without editing auditor conclusions. | T0560 |
-| [ ] | T0562 | Build audit management-response form. | Responses persist beside the corresponding finding. | T0561 |
-| [ ] | T0563 | Add audit report-approval action. | Only an authorized approver can approve the report revision. | T0562 |
-| [ ] | T0564 | Add audit-close action. | Required report approval and tracked findings state are checked. | T0563 |
-| [ ] | T0565 | Add AuditorAccessGrant model. | Selected controls/evidence, user, audit and expiry are explicit. | T0564 |
-| [ ] | T0566 | Add auditor invitation/grant endpoint. | A broad auditor role alone does not grant unselected resources. | T0565 |
-| [ ] | T0567 | Add auditor-grant expiration enforcement. | Access fails immediately after expiry without waiting for cleanup. | T0566 |
-| [ ] | T0568 | Build external-auditor workspace shell. | It exposes only granted tests/requests/findings/evidence. | T0567 |
-| [ ] | T0569 | Add external-auditor mutation denial test. | General control/policy/user edits fail while allowed audit actions succeed. | T0568 |
+| [x] | T0549 | Add audit team/auditee membership relations. | Audit roles reference authorized members. | T0548 |
+| [x] | T0550 | Add audit team-assignment endpoint. | Assignment cannot reference a foreign tenant membership. | T0549 |
+| [x] | T0551 | Add audit scope-approval action. | Testing cannot bypass required scope approval. | T0550 |
+| [x] | T0552 | Add AuditRequest evidence-request model and endpoint. | Requests have owner, deadline and scoped control references. | T0551 |
+| [x] | T0553 | Build audit evidence-request panel. | Requested and received evidence are linked to the audit. | T0552 |
+| [x] | T0554 | Add audit interview schedule model and create endpoint. | Attendees, date/time and notes persist. | T0553 |
+| [x] | T0555 | Build audit interview scheduler. | Saved times use the organization's timezone correctly. | T0554 |
+| [x] | T0556 | Add AuditTest model. | Method, sample, evidence versions, interview notes, result, exception and conclusion persist. | T0555 |
+| [x] | T0557 | Add audit-test create endpoint. | Selected controls/evidence belong to the authorized scope. | T0556 |
+| [x] | T0558 | Add audit-test result update endpoint. | Results preserve concurrency/history and examiner identity. | T0557 |
+| [x] | T0559 | Build audit-test form. | An auditor can record samples, results and conclusions. | T0558 |
+| [x] | T0560 | Add raise-finding-from-audit-test action. | The finding retains test/control/evidence references. | T0559 |
+| [x] | T0561 | Add audit management-response endpoint. | Authorized auditees can respond without editing auditor conclusions. | T0560 |
+| [x] | T0562 | Build audit management-response form. | Responses persist beside the corresponding finding. | T0561 |
+| [x] | T0563 | Add audit report-approval action. | Only an authorized approver can approve the report revision. | T0562 |
+| [x] | T0564 | Add audit-close action. | Required report approval and tracked findings state are checked. | T0563 |
+| [x] | T0565 | Add AuditorAccessGrant model. | Selected controls/evidence, user, audit and expiry are explicit. | T0564 |
+| [x] | T0566 | Add auditor invitation/grant endpoint. | A broad auditor role alone does not grant unselected resources. | T0565 |
+| [x] | T0567 | Add auditor-grant expiration enforcement. | Access fails immediately after expiry without waiting for cleanup. | T0566 |
+| [x] | T0568 | Build external-auditor workspace shell. | It exposes only granted tests/requests/findings/evidence. | T0567 |
+| [x] | T0569 | Add external-auditor mutation denial test. | General control/policy/user edits fail while allowed audit actions succeed. | T0568 |
 
 ### 32. Score calculations and dashboard widgets
 
@@ -871,31 +871,31 @@ Roadmap reference: I01–I05.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0570 | Implement weighted requirement-compliance calculation. | Compliant=1, partial=.5 and noncompliant=0 are multiplied by requirement weights. | T0569 |
-| [ ] | T0571 | Implement approved-N/A denominator exclusion. | Pending/rejected N/A stays applicable; an all-N/A result is explicitly represented. | T0570 |
-| [ ] | T0572 | Implement control implementation-score calculation. | It uses program scope rather than all organization controls. | T0571 |
-| [ ] | T0573 | Implement control-effectiveness calculation. | The score derives from recorded testing/review results. | T0572 |
-| [ ] | T0574 | Implement evidence-freshness calculation. | Current=1, near expiry=.75, expired=.25, none=0; approval treatment is explicit. | T0573 |
-| [ ] | T0575 | Implement remediation completion calculation. | Only the documented applicable task population contributes. | T0574 |
-| [ ] | T0576 | Define and implement audit-preparedness calculation. | Every input is actual audit data; the hardcoded 65 is removed. | T0575 |
-| [ ] | T0577 | Implement composite readiness calculation. | 40/25/20/15 weights are tested against known input values. | T0576 |
-| [ ] | T0578 | Add mapping deduplication/coverage aggregation rule. | A requirement cannot earn duplicate credit from reused evidence or overlapping mappings. | T0577 |
-| [ ] | T0579 | Add score-explanation API. | It returns weights, applicable denominator, source IDs and formula version. | T0578 |
-| [ ] | T0580 | Add score snapshot model and event-triggered update. | Historical points retain their calculation version and input references. | T0579 |
-| [ ] | T0581 | Build score explanation drawer. | Displayed totals can be reproduced from the visible inputs. | T0580 |
-| [ ] | T0582 | Replace program-list score calculation. | Each program's displayed score matches its server result. | T0581 |
-| [ ] | T0583 | Replace program-detail score calculation. | Implementation scope and applicability match the program list. | T0582 |
-| [ ] | T0584 | Add dashboard aggregate endpoint for compliance managers. | It returns only permitted tenant data. | T0583 |
-| [ ] | T0585 | Connect framework score widgets to aggregate API. | No framework's value is copied from organization-wide controls. | T0584 |
-| [ ] | T0586 | Connect evidence-health widget. | Counts reconcile with the repository filters. | T0585 |
-| [ ] | T0587 | Connect open findings/overdue remediation widgets. | Clicking a count opens the same population. | T0586 |
-| [ ] | T0588 | Connect upcoming audits/high risks/policy-review/vendor-risk widgets. | Each number/link resolves to its real records. | T0587 |
-| [ ] | T0589 | Replace static compliance trend chart. | It plots saved historical score snapshots. | T0588 |
-| [ ] | T0590 | Build control-owner dashboard. | Assigned controls, requests, rejected evidence and tasks use authenticated ownership. | T0589 |
-| [ ] | T0591 | Build executive dashboard. | Readiness, critical risks, major findings, unit performance and aging use scoped aggregates. | T0590 |
-| [ ] | T0592 | Build auditor dashboard. | Assigned audits, pending requests/tests/findings/responses derive from audit access. | T0591 |
-| [ ] | T0593 | Add calendar event aggregation endpoint. | Assessments, tasks, reviews, audits and renewals are deduplicated and authorized. | T0592 |
-| [ ] | T0594 | Build compliance calendar. | Timezone-aware events open their source records. | T0593 |
+| [x] | T0570 | Implement weighted requirement-compliance calculation. | Compliant=1, partial=.5 and noncompliant=0 are multiplied by requirement weights. | T0569 |
+| [x] | T0571 | Implement approved-N/A denominator exclusion. | Pending/rejected N/A stays applicable; an all-N/A result is explicitly represented. | T0570 |
+| [x] | T0572 | Implement control implementation-score calculation. | It uses program scope rather than all organization controls. | T0571 |
+| [x] | T0573 | Implement control-effectiveness calculation. | The score derives from recorded testing/review results. | T0572 |
+| [x] | T0574 | Implement evidence-freshness calculation. | Current=1, near expiry=.75, expired=.25, none=0; approval treatment is explicit. | T0573 |
+| [x] | T0575 | Implement remediation completion calculation. | Only the documented applicable task population contributes. | T0574 |
+| [x] | T0576 | Define and implement audit-preparedness calculation. | Every input is actual audit data; the hardcoded 65 is removed. | T0575 |
+| [x] | T0577 | Implement composite readiness calculation. | 40/25/20/15 weights are tested against known input values. | T0576 |
+| [x] | T0578 | Add mapping deduplication/coverage aggregation rule. | A requirement cannot earn duplicate credit from reused evidence or overlapping mappings. | T0577 |
+| [x] | T0579 | Add score-explanation API. | It returns weights, applicable denominator, source IDs and formula version. | T0578 |
+| [x] | T0580 | Add score snapshot model and event-triggered update. | Historical points retain their calculation version and input references. | T0579 |
+| [x] | T0581 | Build score explanation drawer. | Displayed totals can be reproduced from the visible inputs. | T0580 |
+| [x] | T0582 | Replace program-list score calculation. | Each program's displayed score matches its server result. | T0581 |
+| [x] | T0583 | Replace program-detail score calculation. | Implementation scope and applicability match the program list. | T0582 |
+| [x] | T0584 | Add dashboard aggregate endpoint for compliance managers. | It returns only permitted tenant data. | T0583 |
+| [x] | T0585 | Connect framework score widgets to aggregate API. | No framework's value is copied from organization-wide controls. | T0584 |
+| [x] | T0586 | Connect evidence-health widget. | Counts reconcile with the repository filters. | T0585 |
+| [x] | T0587 | Connect open findings/overdue remediation widgets. | Clicking a count opens the same population. | T0586 |
+| [x] | T0588 | Connect upcoming audits/high risks/policy-review/vendor-risk widgets. | Each number/link resolves to its real records. | T0587 |
+| [x] | T0589 | Replace static compliance trend chart. | It plots saved historical score snapshots. | T0588 |
+| [x] | T0590 | Build control-owner dashboard. | Assigned controls, requests, rejected evidence and tasks use authenticated ownership. | T0589 |
+| [x] | T0591 | Build executive dashboard. | Readiness, critical risks, major findings, unit performance and aging use scoped aggregates. | T0590 |
+| [x] | T0592 | Build auditor dashboard. | Assigned audits, pending requests/tests/findings/responses derive from audit access. | T0591 |
+| [x] | T0593 | Add calendar event aggregation endpoint. | Assessments, tasks, reviews, audits and renewals are deduplicated and authorized. | T0592 |
+| [x] | T0594 | Build compliance calendar. | Timezone-aware events open their source records. | T0593 |
 
 ### 33. Notifications and global search
 
@@ -903,28 +903,28 @@ Roadmap reference: I06–I09.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0595 | Add Notification model and tenant/user indexes. | Read/unread state and resource links can be queried by recipient. | T0594 |
-| [ ] | T0596 | Add notification-create consumer. | Repeated event delivery creates only one intended notification. | T0595 |
-| [ ] | T0597 | Add GET /notifications. | Only the current recipient's authorized notifications appear. | T0596 |
-| [ ] | T0598 | Add mark-notification-read action. | A user cannot alter another recipient's item. | T0597 |
-| [ ] | T0599 | Connect the notification bell count. | The badge reflects actual unread data. | T0598 |
-| [ ] | T0600 | Build notification inbox page. | Paging, read state and links work. | T0599 |
-| [ ] | T0601 | Add NotificationPreference model and update endpoint. | Channels, frequency, digest and quiet hours persist. | T0600 |
-| [ ] | T0602 | Build notification-preference form. | Saved preferences are used by delivery logic. | T0601 |
-| [ ] | T0603 | Add local-email notification adapter. | The rendered notification appears in the capture inbox. | T0602 |
-| [ ] | T0604 | Add Slack notification adapter. | A local HTTP fixture verifies payload, errors and retries. | T0603 |
-| [ ] | T0605 | Add Teams notification adapter. | A local HTTP fixture verifies payload, errors and retries. | T0604 |
-| [ ] | T0606 | Add signed webhook notification adapter. | Signature and retry behavior are verified against a local receiver. | T0605 |
-| [ ] | T0607 | Add critical-SMS notification adapter. | Only the configured critical category reaches the SMS transport fixture. | T0606 |
-| [ ] | T0608 | Add daily-digest job. | Items are grouped once per recipient/local-day window. | T0607 |
-| [ ] | T0609 | Add weekly-digest job. | Items are grouped once per configured week window. | T0608 |
-| [ ] | T0610 | Add quiet-hours delivery calculator. | Boundary/timezone tests determine the next allowed delivery. | T0609 |
-| [ ] | T0611 | Add escalation-rule evaluator. | Overdue items move through configured urgency/recipient stages once. | T0610 |
-| [ ] | T0612 | Add PostgreSQL full-text index for searchable records. | Index updates reflect changes without exposing secrets. | T0611 |
-| [ ] | T0613 | Add global search endpoint with resource authorization. | All ten specified record types can be queried; inaccessible hits/snippets are omitted. | T0612 |
-| [ ] | T0614 | Add global search filters. | Framework/department/owner/status/date/risk/type/unit/category/tag filters compose correctly. | T0613 |
-| [ ] | T0615 | Connect the topbar search input. | Submitting opens actual query results. | T0614 |
-| [ ] | T0616 | Build global search result page. | Pagination, filters and record links operate on server results. | T0615 |
+| [x] | T0595 | Add Notification model and tenant/user indexes. | Read/unread state and resource links can be queried by recipient. | T0594 |
+| [x] | T0596 | Add notification-create consumer. | Repeated event delivery creates only one intended notification. | T0595 |
+| [x] | T0597 | Add GET /notifications. | Only the current recipient's authorized notifications appear. | T0596 |
+| [x] | T0598 | Add mark-notification-read action. | A user cannot alter another recipient's item. | T0597 |
+| [x] | T0599 | Connect the notification bell count. | The badge reflects actual unread data. | T0598 |
+| [x] | T0600 | Build notification inbox page. | Paging, read state and links work. | T0599 |
+| [x] | T0601 | Add NotificationPreference model and update endpoint. | Channels, frequency, digest and quiet hours persist. | T0600 |
+| [x] | T0602 | Build notification-preference form. | Saved preferences are used by delivery logic. | T0601 |
+| [x] | T0603 | Add local-email notification adapter. | The rendered notification appears in the capture inbox. | T0602 |
+| [x] | T0604 | Add Slack notification adapter. | A local HTTP fixture verifies payload, errors and retries. | T0603 |
+| [x] | T0605 | Add Teams notification adapter. | A local HTTP fixture verifies payload, errors and retries. | T0604 |
+| [x] | T0606 | Add signed webhook notification adapter. | Signature and retry behavior are verified against a local receiver. | T0605 |
+| [x] | T0607 | Add critical-SMS notification adapter. | Only the configured critical category reaches the SMS transport fixture. | T0606 |
+| [x] | T0608 | Add daily-digest job. | Items are grouped once per recipient/local-day window. | T0607 |
+| [x] | T0609 | Add weekly-digest job. | Items are grouped once per configured week window. | T0608 |
+| [x] | T0610 | Add quiet-hours delivery calculator. | Boundary/timezone tests determine the next allowed delivery. | T0609 |
+| [x] | T0611 | Add escalation-rule evaluator. | Overdue items move through configured urgency/recipient stages once. | T0610 |
+| [x] | T0612 | Add PostgreSQL full-text index for searchable records. | Index updates reflect changes without exposing secrets. | T0611 |
+| [x] | T0613 | Add global search endpoint with resource authorization. | All ten specified record types can be queried; inaccessible hits/snippets are omitted. | T0612 |
+| [x] | T0614 | Add global search filters. | Framework/department/owner/status/date/risk/type/unit/category/tag filters compose correctly. | T0613 |
+| [x] | T0615 | Connect the topbar search input. | Submitting opens actual query results. | T0614 |
+| [x] | T0616 | Build global search result page. | Pagination, filters and record links operate on server results. | T0615 |
 
 ### 34. Report pipeline and exports
 
@@ -932,30 +932,30 @@ Roadmap reference: J01–J07.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0617 | Add Report model with requester, scope, filters, status and source snapshot. | A report request retains the inputs used to generate it. | T0616 |
-| [ ] | T0618 | Add POST /reports. | Authorization is checked before an idempotent job is enqueued. | T0617 |
-| [ ] | T0619 | Add report-render worker. | The worker reconstructs verified tenant context and records success/failure. | T0618 |
-| [ ] | T0620 | Add report list/status endpoint. | Users see only authorized report jobs. | T0619 |
-| [ ] | T0621 | Replace the report-generation timer with polling. | The UI shows actual queued/running/failed/completed state. | T0620 |
-| [ ] | T0622 | Add shared HTML/PDF report layout. | Branding, headers, footers, page numbers and confidentiality render. | T0621 |
-| [ ] | T0623 | Add table pagination to the PDF layout. | Long rows/tables remain readable across page breaks. | T0622 |
-| [ ] | T0624 | Add report chart rendering. | Charts reflect the source snapshot and render in the PDF. | T0623 |
-| [ ] | T0625 | Add approval-signature block. | Only recorded approvals are printed as signatures. | T0624 |
-| [ ] | T0626 | Add report artifact download action. | Expired/revoked permissions prevent download even after generation. | T0625 |
-| [ ] | T0627 | Connect the report Download button. | It retrieves the generated artifact through protected file access. | T0626 |
-| [ ] | T0628 | Add CSV cell escaping/formula neutralization. | Dangerous spreadsheet cells cannot execute formulas when opened. | T0627 |
-| [ ] | T0629 | Add Excel workbook export helper. | Dates/numbers/headers keep intended types and unsafe formulas are neutralized. | T0628 |
-| [ ] | T0630 | Add CSV import parser with size/row limits. | Malformed encodings/rows return actionable parse errors. | T0629 |
-| [ ] | T0631 | Add Excel import parser with sheet selection. | Only the selected sheet becomes preview data. | T0630 |
-| [ ] | T0632 | Add JSON import parser with schema validation. | Invalid object structures fail before business writes. | T0631 |
-| [ ] | T0633 | Add import column-mapping model. | The chosen source-to-target mapping can be reapplied to preview rows. | T0632 |
-| [ ] | T0634 | Add import preview endpoint. | It returns normalized rows and row/column errors without inserting records. | T0633 |
-| [ ] | T0635 | Build import upload/parser selection form. | A file opens a real preview. | T0634 |
-| [ ] | T0636 | Build import column-mapping screen. | Changing a mapping refreshes validation results. | T0635 |
-| [ ] | T0637 | Add explicit import-confirm endpoint. | Only the validated selected import becomes a background job. | T0636 |
-| [ ] | T0638 | Add import worker transaction/batch policy. | Partial failures and retry behavior follow the documented atomicity policy. | T0637 |
-| [ ] | T0639 | Add import result-report endpoint. | Created/skipped/failed counts and row errors match actual outcomes. | T0638 |
-| [ ] | T0640 | Build import result summary. | Users can download the row-error report. | T0639 |
+| [x] | T0617 | Add Report model with requester, scope, filters, status and source snapshot. | A report request retains the inputs used to generate it. | T0616 |
+| [x] | T0618 | Add POST /reports. | Authorization is checked before an idempotent job is enqueued. | T0617 |
+| [x] | T0619 | Add report-render worker. | The worker reconstructs verified tenant context and records success/failure. | T0618 |
+| [x] | T0620 | Add report list/status endpoint. | Users see only authorized report jobs. | T0619 |
+| [x] | T0621 | Replace the report-generation timer with polling. | The UI shows actual queued/running/failed/completed state. | T0620 |
+| [x] | T0622 | Add shared HTML/PDF report layout. | Branding, headers, footers, page numbers and confidentiality render. | T0621 |
+| [x] | T0623 | Add table pagination to the PDF layout. | Long rows/tables remain readable across page breaks. | T0622 |
+| [x] | T0624 | Add report chart rendering. | Charts reflect the source snapshot and render in the PDF. | T0623 |
+| [x] | T0625 | Add approval-signature block. | Only recorded approvals are printed as signatures. | T0624 |
+| [x] | T0626 | Add report artifact download action. | Expired/revoked permissions prevent download even after generation. | T0625 |
+| [x] | T0627 | Connect the report Download button. | It retrieves the generated artifact through protected file access. | T0626 |
+| [x] | T0628 | Add CSV cell escaping/formula neutralization. | Dangerous spreadsheet cells cannot execute formulas when opened. | T0627 |
+| [x] | T0629 | Add Excel workbook export helper. | Dates/numbers/headers keep intended types and unsafe formulas are neutralized. | T0628 |
+| [x] | T0630 | Add CSV import parser with size/row limits. | Malformed encodings/rows return actionable parse errors. | T0629 |
+| [x] | T0631 | Add Excel import parser with sheet selection. | Only the selected sheet becomes preview data. | T0630 |
+| [x] | T0632 | Add JSON import parser with schema validation. | Invalid object structures fail before business writes. | T0631 |
+| [x] | T0633 | Add import column-mapping model. | The chosen source-to-target mapping can be reapplied to preview rows. | T0632 |
+| [x] | T0634 | Add import preview endpoint. | It returns normalized rows and row/column errors without inserting records. | T0633 |
+| [x] | T0635 | Build import upload/parser selection form. | A file opens a real preview. | T0634 |
+| [x] | T0636 | Build import column-mapping screen. | Changing a mapping refreshes validation results. | T0635 |
+| [x] | T0637 | Add explicit import-confirm endpoint. | Only the validated selected import becomes a background job. | T0636 |
+| [x] | T0638 | Add import worker transaction/batch policy. | Partial failures and retry behavior follow the documented atomicity policy. | T0637 |
+| [x] | T0639 | Add import result-report endpoint. | Created/skipped/failed counts and row errors match actual outcomes. | T0638 |
+| [x] | T0640 | Build import result summary. | Users can download the row-error report. | T0639 |
 
 ### 35. One report template per task
 
@@ -963,21 +963,21 @@ Roadmap reference: J03–J04.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0641 | Implement the Gap assessment report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0640 |
-| [ ] | T0642 | Implement the Compliance status report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0641 |
-| [ ] | T0643 | Implement the Executive summary report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0642 |
-| [ ] | T0644 | Implement the Risk register report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0643 |
-| [ ] | T0645 | Implement the Risk treatment report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0644 |
-| [ ] | T0646 | Implement the Audit report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0645 |
-| [ ] | T0647 | Implement the Findings report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0646 |
-| [ ] | T0648 | Implement the CAPA report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0647 |
-| [ ] | T0649 | Implement the Evidence inventory report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0648 |
-| [ ] | T0650 | Implement the Control implementation report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0649 |
-| [ ] | T0651 | Implement the Vendor risk report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0650 |
-| [ ] | T0652 | Implement the Policy status report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0651 |
-| [ ] | T0653 | Implement the Asset inventory report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0652 |
-| [ ] | T0654 | Implement the Certification readiness report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0653 |
-| [ ] | T0655 | Implement the Statement of applicability report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0654 |
+| [x] | T0641 | Implement the Gap assessment report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0640 |
+| [x] | T0642 | Implement the Compliance status report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0641 |
+| [x] | T0643 | Implement the Executive summary report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0642 |
+| [x] | T0644 | Implement the Risk register report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0643 |
+| [x] | T0645 | Implement the Risk treatment report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0644 |
+| [x] | T0646 | Implement the Audit report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0645 |
+| [x] | T0647 | Implement the Findings report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0646 |
+| [x] | T0648 | Implement the CAPA report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0647 |
+| [x] | T0649 | Implement the Evidence inventory report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0648 |
+| [x] | T0650 | Implement the Control implementation report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0649 |
+| [x] | T0651 | Implement the Vendor risk report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0650 |
+| [x] | T0652 | Implement the Policy status report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0651 |
+| [x] | T0653 | Implement the Asset inventory report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0652 |
+| [x] | T0654 | Implement the Certification readiness report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0653 |
+| [x] | T0655 | Implement the Statement of applicability report template. | Generate a real PDF from a seeded snapshot; verify this report's fields, date/filter scope, totals, permissions and page breaks. | T0654 |
 
 ### 36. One export endpoint per record type
 
@@ -985,30 +985,30 @@ Roadmap reference: J05.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0656 | Add the risks CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0655 |
-| [ ] | T0657 | Add the risks Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0656 |
-| [ ] | T0658 | Connect the risks export menu. | Each format downloads the real authorized artifact. | T0657 |
-| [ ] | T0659 | Add the controls CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0658 |
-| [ ] | T0660 | Add the controls Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0659 |
-| [ ] | T0661 | Connect the controls export menu. | Each format downloads the real authorized artifact. | T0660 |
-| [ ] | T0662 | Add the assessment results CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0661 |
-| [ ] | T0663 | Add the assessment results Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0662 |
-| [ ] | T0664 | Connect the assessment results export menu. | Each format downloads the real authorized artifact. | T0663 |
-| [ ] | T0665 | Add the findings CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0664 |
-| [ ] | T0666 | Add the findings Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0665 |
-| [ ] | T0667 | Connect the findings export menu. | Each format downloads the real authorized artifact. | T0666 |
-| [ ] | T0668 | Add the tasks CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0667 |
-| [ ] | T0669 | Add the tasks Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0668 |
-| [ ] | T0670 | Connect the tasks export menu. | Each format downloads the real authorized artifact. | T0669 |
-| [ ] | T0671 | Add the assets CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0670 |
-| [ ] | T0672 | Add the assets Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0671 |
-| [ ] | T0673 | Connect the assets export menu. | Each format downloads the real authorized artifact. | T0672 |
-| [ ] | T0674 | Add the vendors CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0673 |
-| [ ] | T0675 | Add the vendors Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0674 |
-| [ ] | T0676 | Connect the vendors export menu. | Each format downloads the real authorized artifact. | T0675 |
-| [ ] | T0677 | Add the evidence metadata CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0676 |
-| [ ] | T0678 | Add the evidence metadata Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0677 |
-| [ ] | T0679 | Connect the evidence metadata export menu. | Each format downloads the real authorized artifact. | T0678 |
+| [x] | T0656 | Add the risks CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0655 |
+| [x] | T0657 | Add the risks Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0656 |
+| [x] | T0658 | Connect the risks export menu. | Each format downloads the real authorized artifact. | T0657 |
+| [x] | T0659 | Add the controls CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0658 |
+| [x] | T0660 | Add the controls Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0659 |
+| [x] | T0661 | Connect the controls export menu. | Each format downloads the real authorized artifact. | T0660 |
+| [x] | T0662 | Add the assessment results CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0661 |
+| [x] | T0663 | Add the assessment results Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0662 |
+| [x] | T0664 | Connect the assessment results export menu. | Each format downloads the real authorized artifact. | T0663 |
+| [x] | T0665 | Add the findings CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0664 |
+| [x] | T0666 | Add the findings Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0665 |
+| [x] | T0667 | Connect the findings export menu. | Each format downloads the real authorized artifact. | T0666 |
+| [x] | T0668 | Add the tasks CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0667 |
+| [x] | T0669 | Add the tasks Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0668 |
+| [x] | T0670 | Connect the tasks export menu. | Each format downloads the real authorized artifact. | T0669 |
+| [x] | T0671 | Add the assets CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0670 |
+| [x] | T0672 | Add the assets Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0671 |
+| [x] | T0673 | Connect the assets export menu. | Each format downloads the real authorized artifact. | T0672 |
+| [x] | T0674 | Add the vendors CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0673 |
+| [x] | T0675 | Add the vendors Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0674 |
+| [x] | T0676 | Connect the vendors export menu. | Each format downloads the real authorized artifact. | T0675 |
+| [x] | T0677 | Add the evidence metadata CSV export endpoint. | Filtered permitted records export with safe cell escaping. | T0676 |
+| [x] | T0678 | Add the evidence metadata Excel export endpoint. | Filtered permitted records export with correct value types and safe cells. | T0677 |
+| [x] | T0679 | Connect the evidence metadata export menu. | Each format downloads the real authorized artifact. | T0678 |
 
 ### 37. One import mapping per record type
 
@@ -1016,12 +1016,12 @@ Roadmap reference: J07.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0680 | Add the framework templates import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0679 |
-| [ ] | T0681 | Add the assets import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0680 |
-| [ ] | T0682 | Add the risks import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0681 |
-| [ ] | T0683 | Add the vendors import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0682 |
-| [ ] | T0684 | Add the controls import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0683 |
-| [ ] | T0685 | Add the users import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0684 |
+| [x] | T0680 | Add the framework templates import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0679 |
+| [x] | T0681 | Add the assets import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0680 |
+| [x] | T0682 | Add the risks import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0681 |
+| [x] | T0683 | Add the vendors import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0682 |
+| [x] | T0684 | Add the controls import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0683 |
+| [x] | T0685 | Add the users import mapping/validation handler. | A valid row creates the intended record; invalid/duplicate/foreign-tenant references appear in the result report. | T0684 |
 
 ### 38. One notification event handler per task
 
@@ -1029,19 +1029,19 @@ Roadmap reference: I06.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0686 | Implement the control assigned notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0685 |
-| [ ] | T0687 | Implement the evidence requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0686 |
-| [ ] | T0688 | Implement the evidence rejected notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0687 |
-| [ ] | T0689 | Implement the evidence expiring notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0688 |
-| [ ] | T0690 | Implement the task overdue notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0689 |
-| [ ] | T0691 | Implement the assessment due notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0690 |
-| [ ] | T0692 | Implement the audit scheduled notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0691 |
-| [ ] | T0693 | Implement the finding raised notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0692 |
-| [ ] | T0694 | Implement the capa overdue notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0693 |
-| [ ] | T0695 | Implement the policy approval requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0694 |
-| [ ] | T0696 | Implement the policy acknowledgment requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0695 |
-| [ ] | T0697 | Implement the risk review due notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0696 |
-| [ ] | T0698 | Implement the vendor certificate expiring notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0697 |
+| [x] | T0686 | Implement the control assigned notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0685 |
+| [x] | T0687 | Implement the evidence requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0686 |
+| [x] | T0688 | Implement the evidence rejected notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0687 |
+| [x] | T0689 | Implement the evidence expiring notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0688 |
+| [x] | T0690 | Implement the task overdue notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0689 |
+| [x] | T0691 | Implement the assessment due notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0690 |
+| [x] | T0692 | Implement the audit scheduled notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0691 |
+| [x] | T0693 | Implement the finding raised notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0692 |
+| [x] | T0694 | Implement the capa overdue notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0693 |
+| [x] | T0695 | Implement the policy approval requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0694 |
+| [x] | T0696 | Implement the policy acknowledgment requested notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0695 |
+| [x] | T0697 | Implement the risk review due notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0696 |
+| [x] | T0698 | Implement the vendor certificate expiring notification handler. | The domain event produces the intended recipients/message/link once, respects preferences and leaks no restricted fields. | T0697 |
 
 ### 39. Integration and identity protocol foundations
 
