@@ -41,6 +41,10 @@ import { EvidenceConflict, type evidenceStore } from '@complyos/runtime/evidence
 import { AssessmentConflict, type assessmentStore } from '@complyos/runtime/assessments';
 import { DomainConflict, type controlWorkflowStore } from '@complyos/runtime/control-workflows';
 import { RequirementPackError, type requirementPackStore } from '@complyos/runtime/requirement-packs';
+import { ProviderError, type integrationStore } from '@complyos/runtime/integrations-identity';
+import { IngestError, type IngestSourceType, type securityIngestStore } from '@complyos/runtime/security-ingest';
+import type { automatedCheckStore } from '@complyos/runtime/automated-checks';
+import { FoundationConflict, type VersionedEntity, type platformFoundationStore } from '@complyos/runtime/platform-foundation';
 import { authenticateAccessToken, createRateLimiter, HttpError, errorHandler, parseJobQuery, requestLogging, validateBody } from './http.js';
 import { BusinessUnitCreateDto, BusinessUnitPatchDto, DepartmentCreateDto, DepartmentPatchDto, LocationCreateDto, LocationPatchDto, FrameworkCreateDto, FrameworkPatchDto, CommentCreateDto, CommentEditDto, DisableOrganizationDto, EmailVerificationConsumeDto, EmailVerificationRequestDto, HealthJobDto, InvitationAcceptDto, InvitationAcceptNewDto, InvitationCreateDto, LoginDto, MfaChallengeDto, MfaCodeDto, MfaResetRequestDto, OrganizationCreateDto, OrganizationPatchDto, PasswordResetCompleteDto, PasswordResetRequestDto, ReactionDto, RefreshDto, RegisterDto, SubscriptionDto, SwitchOrganizationDto, UserStatusDto, WorkflowDefinitionDto, WorkflowTransitionDto } from './dto.js';
 import { openapi } from './openapi.js';
@@ -78,6 +82,7 @@ export interface AppDependencies {
     acceptNewInvitation: (token: string, input: { displayName: string; password: string }, context?: { ipAddress?: string; userAgent?: string }) => Promise<AuthResult>;
     completeMfaChallenge: (challengeToken: string, code: string, context?: { ipAddress?: string; userAgent?: string }) => Promise<AuthResult>;
     switchOrganization: (userId: string, sessionId: string, organizationId: string) => Promise<{ accessToken: string; expiresIn: number; activeOrganizationId: string }>;
+    updateProfile: (userId: string, input: { displayName: string }) => Promise<unknown>;
   };
   security: {
     transitionUserStatus: (actorUserId: string, organizationId: string, targetUserId: string, status: string) => Promise<unknown>;
@@ -119,6 +124,10 @@ export interface AppDependencies {
   assessments?: ReturnType<typeof assessmentStore>;
   controlWorkflows?: ReturnType<typeof controlWorkflowStore>;
   requirementPacks?: ReturnType<typeof requirementPackStore>;
+  integrations?: ReturnType<typeof integrationStore>;
+  securityIngest?: ReturnType<typeof securityIngestStore>;
+  automatedChecks?: ReturnType<typeof automatedCheckStore>;
+  foundation?: ReturnType<typeof platformFoundationStore>;
   logger?: ReturnType<typeof createLogger>;
 }
 export function createApp(deps: AppDependencies) {
@@ -133,18 +142,21 @@ export function createApp(deps: AppDependencies) {
     if (origin && origin !== deps.webOrigin) return next(new HttpError(403, 'ORIGIN_REJECTED', 'Origin is not allowed.'));
     response.setHeader('Vary', 'Origin');
     response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader('X-Frame-Options','DENY');response.setHeader('Referrer-Policy','same-origin');response.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
+    response.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://127.0.0.1:*; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     response.setHeader('Cache-Control', 'no-store');
     if (origin) {
       response.setHeader('Access-Control-Allow-Origin', origin);
       response.setHeader('Access-Control-Allow-Credentials', 'true');
-      response.setHeader('Access-Control-Expose-Headers', 'X-Request-Id');
-      response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key, Authorization');
+      response.setHeader('Access-Control-Expose-Headers', 'X-Request-Id, X-Trace-Id');
+      response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key, Authorization, X-CSRF-Token, X-Trace-Id');
       response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
     }
     if (request.method === 'OPTIONS') { response.sendStatus(204); return; }
     next();
   });
   app.use(express.json({ limit: '16kb' }));
+  app.use((request,_response,next)=>{if(!['GET','HEAD','OPTIONS'].includes(request.method)&&request.headers.cookie&&request.path.startsWith('/api/')){const cookie=request.headers.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('complyos_csrf='))?.slice(15),header=request.get('X-CSRF-Token');if(!cookie||!header||cookie!==header)return next(new HttpError(403,'CSRF_REJECTED','Refresh the page and retry this action.'));}next()});
   app.get('/health/live', (_request, response) => {
     response.json({ status: 'ok', service: 'complyos-api' } satisfies HealthResponse);
   });
@@ -168,6 +180,8 @@ export function createApp(deps: AppDependencies) {
   const authLimit = createRateLimiter(10, 60_000);
   const strictAuthLimit = createRateLimiter(5, 60_000);
   const requireAuth = authenticateAccessToken(deps.authConfig, identity => deps.auth.validateAccess(identity.userId, identity.sessionId));
+  const versionRoute=/^\/api\/v1\/(policies|controls|risks|assessments|frameworks|evidence|findings|vendor-assessments|reports)\/([0-9a-f-]{36})(?:\/|$)/i,versionTypes:Record<string,VersionedEntity>={policies:'Policy',controls:'Control',risks:'Risk',assessments:'Assessment',frameworks:'Framework',evidence:'Evidence',findings:'Finding','vendor-assessments':'VendorAssessment',reports:'Report'};
+  app.use((request,response,next)=>{const match=request.path.match(versionRoute);if(!match||['GET','HEAD','OPTIONS'].includes(request.method)){next();return}response.on('finish',()=>{const a=response.locals.auth as {userId?:string;sessionId?:string}|undefined;if(response.statusCode<400&&a?.userId&&a.sessionId&&deps.foundation)void deps.foundation.capture(a.userId,a.sessionId,versionTypes[match[1].toLowerCase()],match[2],`${request.method} ${request.path}`).catch(()=>undefined)});next()});
   app.post('/auth/register', strictAuthLimit, validateBody(RegisterDto), async (request, response) => {
     try { sendAuth(response, await deps.auth.register(response.locals.body as RegisterDto, requestContext(request)), 201); }
     catch (error) {
@@ -208,6 +222,7 @@ export function createApp(deps: AppDependencies) {
     const identity = response.locals.auth as { userId: string; sessionId: string };
     response.json(await deps.auth.me(identity.userId, identity.sessionId));
   });
+  app.patch('/auth/profile',requireAuth,async(request,response)=>{const a=identity(response),displayName=(request.body as{displayName?:unknown}).displayName;if(typeof displayName!=='string')throw new HttpError(400,'VALIDATION_ERROR','Display name is required.');response.json(await deps.auth.updateProfile(a.userId,{displayName}))});
   app.get('/auth/sessions', requireAuth, async (_request, response) => {
     const identity = response.locals.auth as { userId: string };
     response.json(await deps.auth.sessions(identity.userId));
@@ -271,6 +286,7 @@ export function createApp(deps: AppDependencies) {
   app.get('/api/v1/comments', requireAuth, async (request,response)=>{ const auth=identity(response); const resourceType=String(request.query.resourceType??''); const resourceId=String(request.query.resourceId??''); if(!resourceType || !/^[0-9a-f-]{36}$/i.test(resourceId)) throw new HttpError(400,'VALIDATION_ERROR','A valid resource type and ID are required.'); response.json(await governance().listComments(auth.userId,auth.sessionId,{resourceType,resourceId,external:request.query.external==='true'})); });
   app.post('/api/v1/comments', requireAuth, validateBody(CommentCreateDto), async (_request,response)=>{ const auth=identity(response); response.status(201).json(await governance().createComment(auth.userId,auth.sessionId,response.locals.body as CommentCreateDto)); });
   app.patch('/api/v1/comments/:id', requireAuth, validateBody(CommentEditDto), async (request,response)=>{ const auth=identity(response); await governance().editComment(auth.userId,auth.sessionId,String(request.params.id),(response.locals.body as CommentEditDto).body); response.sendStatus(204); });
+  app.post('/api/v1/comments/:id/files',requireAuth,async(request,response)=>{const a=identity(response),fileId=(request.body as{fileId?:unknown}).fileId;if(typeof fileId!=='string'||!/^[0-9a-f-]{36}$/i.test(fileId))throw new HttpError(400,'VALIDATION_ERROR','A valid file ID is required.');response.status(201).json(await governance().attachCommentFile(a.userId,a.sessionId,String(request.params.id),fileId))});
   app.post('/api/v1/comments/:id/reactions', requireAuth, validateBody(ReactionDto), async (request,response)=>{ const auth=identity(response); response.json(await governance().toggleReaction(auth.userId,auth.sessionId,String(request.params.id),(response.locals.body as ReactionDto).emoji)); });
   const organizations=()=>{if(!deps.organizations)throw new HttpError(503,'ORGANIZATIONS_UNAVAILABLE','Organization services are unavailable.');return deps.organizations;};
   app.get('/api/v1/organizations',requireAuth,async(request,response)=>{const auth=identity(response);const page=Number(request.query.page??1);const limit=Number(request.query.limit??20);if(!Number.isInteger(page)||page<1||page>10000||!Number.isInteger(limit)||limit<1||limit>100)throw new HttpError(400,'VALIDATION_ERROR','Page or limit is outside the allowed range.');try{response.json(await organizations().list(auth.userId,auth.sessionId,{page,limit}));}catch(error){if(error instanceof TenantAccessDenied)throw new HttpError(403,'FORBIDDEN','An active organization membership is required.');throw error;}});
@@ -528,6 +544,27 @@ export function createApp(deps: AppDependencies) {
   app.post('/api/v1/control-mappings',requireAuth,validateBody(MappingSaveDto),async(_request,response)=>{const a=identity(response);try{response.status(201).json(await workflows().map(a.userId,a.sessionId,response.locals.body as MappingSaveDto))}catch(e){workflowError(e)}});
   app.patch('/api/v1/control-mappings/:id',requireAuth,validateBody(MappingSaveDto),async(request,response)=>{const a=identity(response),b=response.locals.body as MappingSaveDto;try{response.json(await workflows().map(a.userId,a.sessionId,{...b,id:String(request.params.id)}))}catch(e){workflowError(e)}});
   app.post('/api/v1/control-mappings/:id/decision',requireAuth,validateBody(MappingDecisionDto),async(request,response)=>{const a=identity(response);try{response.json(await workflows().approveMapping(a.userId,a.sessionId,String(request.params.id),response.locals.body as MappingDecisionDto))}catch(e){workflowError(e)}});
+  const integrations=()=>{if(!deps.integrations)throw new HttpError(503,'INTEGRATIONS_UNAVAILABLE','Integration services are unavailable.');return deps.integrations};
+  const integrationFailure=(error:unknown):never=>{if(error instanceof TenantAccessDenied)throw new HttpError(403,'FORBIDDEN','An organization administrator permission is required.');if(error instanceof ProviderError)throw new HttpError(error.status,error.status===404?'INTEGRATION_NOT_FOUND':'PROVIDER_ERROR',error.message);throw error};
+  app.get('/api/v1/integrations',requireAuth,async(_q,r)=>{const a=identity(r);try{r.json(await integrations().list(a.userId,a.sessionId))}catch(e){integrationFailure(e)}});
+  app.post('/api/v1/integrations',requireAuth,async(q,r)=>{const a=identity(r),b=q.body as Record<string,unknown>;if(!['ENTRA','GOOGLE_WORKSPACE','OKTA','AUTH0','AWS','AZURE','GOOGLE_CLOUD','GITHUB','GITLAB','BITBUCKET','JIRA','AZURE_DEVOPS'].includes(String(b.provider))||typeof b.name!=='string'||!b.name.trim()||typeof b.credential!=='string'||!b.credential||!b.configuration||typeof b.configuration!=='object')throw new HttpError(400,'VALIDATION_ERROR','Provider, name, configuration and credential are required.');try{r.status(201).json(await integrations().create(a.userId,a.sessionId,b as never,r.locals.requestId))}catch(e){integrationFailure(e)}});
+  app.put('/api/v1/integrations/:id/credential',requireAuth,async(q,r)=>{const a=identity(r),value=(q.body as {credential?:unknown}).credential;if(typeof value!=='string'||!value)throw new HttpError(400,'VALIDATION_ERROR','A credential is required.');try{r.json(await integrations().credential(a.userId,a.sessionId,String(q.params.id),value,r.locals.requestId))}catch(e){integrationFailure(e)}});
+  app.delete('/api/v1/integrations/:id',requireAuth,async(q,r)=>{const a=identity(r);try{r.json(await integrations().disconnect(a.userId,a.sessionId,String(q.params.id),r.locals.requestId))}catch(e){integrationFailure(e)}});
+  const ingestTypes:Record<string,IngestSourceType>={siem:'SIEM',edr:'EDR',vulnerabilities:'VULNERABILITY_SCANNER',ticketing:'TICKETING',awareness:'SECURITY_AWARENESS'};
+  app.post('/api/v1/ingest/:source',async(q,r)=>{const type=ingestTypes[String(q.params.source)];if(!type)throw new HttpError(404,'INGEST_SOURCE_NOT_FOUND','Unsupported ingest source.');if(!deps.securityIngest)throw new HttpError(503,'INGEST_UNAVAILABLE','Security ingest is unavailable.');const authorization=q.get('authorization')??'',token=authorization.startsWith('Bearer ')?authorization.slice(7):'';try{r.status(202).json(await deps.securityIngest.ingest(type,token,q.body))}catch(e){if(e instanceof IngestError)throw new HttpError(e.status,e.status===409?'INGEST_REPLAY':'INGEST_REJECTED',e.message);throw e}});
+  const checks=()=>{if(!deps.automatedChecks)throw new HttpError(503,'CHECKS_UNAVAILABLE','Automated checks are unavailable.');return deps.automatedChecks};
+  app.get('/api/v1/automated-checks/results',requireAuth,async(_q,r)=>{const a=identity(r);r.json(await checks().list(a.userId,a.sessionId))});
+  app.post('/api/v1/automated-checks/results/:id/evidence',requireAuth,async(q,r)=>{const a=identity(r);r.status(201).json(await checks().createEvidence(a.userId,a.sessionId,String(q.params.id)))});
+  const foundation=()=>{if(!deps.foundation)throw new HttpError(503,'FOUNDATION_UNAVAILABLE','Platform foundation services are unavailable.');return deps.foundation},entityTypes=['Policy','Control','Risk','Assessment','Framework','Evidence','Finding','VendorAssessment','Report'];
+  const entityType=(value:string)=>{if(!entityTypes.includes(value))throw new HttpError(400,'VALIDATION_ERROR','Unsupported versioned entity type.');return value as VersionedEntity},foundationError=(e:unknown):never=>{if(e instanceof FoundationConflict)throw new HttpError(409,'FOUNDATION_CONFLICT',e.message);if(e instanceof TenantAccessDenied)throw new HttpError(403,'FORBIDDEN','This action is unavailable.');throw e};
+  app.get('/api/v1/versions/:type/:id',requireAuth,async(q,r)=>{const a=identity(r);try{r.json(await foundation().versions(a.userId,a.sessionId,entityType(String(q.params.type)),String(q.params.id)))}catch(e){foundationError(e)}});
+  app.get('/api/v1/versions/:type/:id/compare',requireAuth,async(q,r)=>{const a=identity(r);try{r.json(await foundation().compare(a.userId,a.sessionId,entityType(String(q.params.type)),String(q.params.id),Number(q.query.left),Number(q.query.right)))}catch(e){foundationError(e)}});
+  app.post('/api/v1/versions/:type/:id/capture',requireAuth,async(q,r)=>{const a=identity(r),reason=(q.body as{reason?:unknown}).reason;if(typeof reason!=='string'||reason.trim().length<2)throw new HttpError(400,'VALIDATION_ERROR','A change reason is required.');try{r.status(201).json(await foundation().capture(a.userId,a.sessionId,entityType(String(q.params.type)),String(q.params.id),reason))}catch(e){foundationError(e)}});
+  app.post('/api/v1/versions/:type/:id/restore',requireAuth,async(q,r)=>{const a=identity(r),b=q.body as{version?:unknown;reason?:unknown};if(!Number.isInteger(b.version)||typeof b.reason!=='string'||b.reason.trim().length<2)throw new HttpError(400,'VALIDATION_ERROR','Version and restore reason are required.');try{r.status(201).json(await foundation().restore(a.userId,a.sessionId,entityType(String(q.params.type)),String(q.params.id),Number(b.version),b.reason))}catch(e){foundationError(e)}});
+  app.get('/api/v1/tags',requireAuth,async(_q,r)=>{const a=identity(r);r.json(await foundation().tags(a.userId,a.sessionId))});
+  app.post('/api/v1/tags/attach',requireAuth,async(q,r)=>{const a=identity(r),b=q.body as Record<string,unknown>;if(typeof b.name!=='string'||typeof b.color!=='string'||typeof b.resourceType!=='string'||typeof b.resourceId!=='string')throw new HttpError(400,'VALIDATION_ERROR','Name, color and resource are required.');r.status(201).json(await foundation().tag(a.userId,a.sessionId,b as never))});
+  app.post('/api/v1/idempotency/check',requireAuth,async(q,r)=>{const a=identity(r),key=q.get('Idempotency-Key');if(!key||key.length<8)throw new HttpError(400,'VALIDATION_ERROR','A valid Idempotency-Key is required.');try{r.json(await foundation().idempotency(a.userId,a.sessionId,key,q.body))}catch(e){foundationError(e)}});
+  app.get('/api/v1/platform/health',requireAuth,async(_q,r)=>{const a=identity(r);try{r.json(await foundation().health(a.userId,a.sessionId))}catch(e){foundationError(e)}});
   // Development plumbing only, never an unauthenticated production job interface.
   if (deps.nodeEnv !== 'production') {
     app.get('/api/v1/setup/jobs', async (request, response) => {

@@ -12,11 +12,13 @@ export class HttpError extends Error {
 }
 export function requestLogging(logger: ReturnType<typeof createLogger>): RequestHandler {
   return (request, response, next) => {
-    const requestId = randomUUID();
+    const requestId = randomUUID(); const traceId=request.get('X-Trace-Id')?.match(/^[a-zA-Z0-9_-]{8,100}$/)?.[0]??requestId;
     response.locals.requestId = requestId;
+    response.locals.traceId = traceId;
     response.setHeader('X-Request-Id', requestId);
+    response.setHeader('X-Trace-Id', traceId);
     const start = performance.now();
-    response.on('finish', () => logger.info({ requestId, method: request.method, route: request.route?.path ?? 'unmatched', status: response.statusCode, durationMs: Math.round(performance.now() - start) }, 'request completed'));
+    response.on('finish', () => logger.info({ requestId,traceId, method: request.method, route: request.route?.path ?? 'unmatched', status: response.statusCode, durationMs: Math.round(performance.now() - start) }, 'request completed'));
     next();
   };
 }

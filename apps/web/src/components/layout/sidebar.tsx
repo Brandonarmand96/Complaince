@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect,useRef,useState } from 'react';
 import { useUiStore } from '@/lib/ui-store';
+import { useAuth } from '@/lib/auth';
 import {
   LayoutDashboard,
   ShieldCheck,
@@ -95,6 +96,8 @@ export const navSections: NavSection[] = [
 export function Sidebar() {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const triggerRef=useRef<HTMLButtonElement>(null),closeRef=useRef<HTMLButtonElement>(null);const{user}=useAuth();const activeMembership=user?.memberships?.find(x=>x.organizationId===user.activeOrganizationId),initials=(user?.displayName??user?.email??'U').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  useEffect(()=>{if(mobileOpen)closeRef.current?.focus();else triggerRef.current?.focus()},[mobileOpen]);
   const collapsedSections = useUiStore(state => state.collapsedSections);
   const toggleSection = useUiStore(state => state.toggleSection);
 
@@ -172,11 +175,11 @@ export function Sidebar() {
       <div className="border-t p-3">
         <div className="flex items-center gap-3 rounded-lg bg-accent/50 px-3 py-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
-            MC
+            {initials}
           </div>
           <div className="flex-1 leading-tight">
-            <p className="text-sm font-medium text-foreground">Marcus Chen (demo)</p>
-            <p className="text-[11px] text-muted-foreground">Compliance Manager</p>
+            <p className="truncate text-sm font-medium text-foreground">{user?.displayName??user?.email??'Signed-in user'}</p>
+            <p className="truncate text-[11px] text-muted-foreground">{activeMembership?.roles.join(', ')||'Member'}</p>
           </div>
           <Bell className="h-4 w-4 text-muted-foreground" />
         </div>
@@ -187,6 +190,7 @@ export function Sidebar() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setMobileOpen(true)}
         className="absolute left-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-lg border bg-card shadow-sm md:hidden"
@@ -206,8 +210,10 @@ export function Sidebar() {
 
       <aside
         id="app-sidebar"
+        aria-modal={mobileOpen||undefined}
+        role={mobileOpen?'dialog':undefined}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setMobileOpen(false);
+          if (event.key === 'Escape') setMobileOpen(false);if(event.key==='Tab'&&mobileOpen){const nodes=event.currentTarget.querySelectorAll<HTMLElement>('a,button,[tabindex]:not([tabindex="-1"])');const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
         }}
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-64 border-r transition-transform duration-300 md:translate-x-0',
@@ -215,6 +221,7 @@ export function Sidebar() {
         )}
       >
         <button
+          ref={closeRef}
           type="button"
           aria-label="Close menu"
           onClick={() => setMobileOpen(false)}

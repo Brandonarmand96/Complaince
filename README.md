@@ -58,3 +58,5 @@ Other commands (after the initial build): `npm.cmd run typecheck`, `npm.cmd run 
 - Lists use `page=1`, `limit=20` by default; page is 1–10,000 and limit is 1–100. Invalid values are rejected. Sort permits `createdAt`, `label`, `status`; direction permits `asc`, `desc`; status filters permit `QUEUED`, `RETRYING`, `COMPLETED`, `FAILED`.
 
 See [the atomic backlog](docs/ATOMIC_IMPLEMENTATION_TASKS.md), [the original audit](docs/LOCAL_IMPLEMENTATION_PLAN.md) and [connection configuration](docs/CONNECTION_CONFIGURATION.md). The legacy Next.js prototype remains available with `npm.cmd run legacy:dev`; it is not the current implementation target.
+
+Further handover references: [environment variables](docs/ENVIRONMENT_VARIABLES.md), [module architecture](docs/ARCHITECTURE.md), [backup and isolated restore](docs/BACKUP_RESTORE.md), [validation record](docs/VALIDATION_HANDOVER.md), and [live-provider status](docs/LIVE_PROVIDER_VALIDATION.md).

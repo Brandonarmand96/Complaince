@@ -94,6 +94,12 @@ import { SearchPage } from '@/pages/SearchPage';
 import { ReportsPage } from '@/pages/ReportsPage';
 import { ImportPage } from '@/pages/ImportPage';
 import { ExportsPage } from '@/pages/ExportsPage';
+import { IntegrationsPage } from '@/pages/IntegrationsPage';
+import { AutomatedChecksPage } from '@/pages/AutomatedChecksPage';
+import { PublicLayout,LandingPage,PricingPage,DocumentationPage } from '@/pages/PublicPages';
+import { ProfilePage } from '@/pages/ProfilePage';
+import { VersionHistoryPage } from '@/pages/VersionHistoryPage';
+import { PlatformHealthPage } from '@/pages/PlatformHealthPage';
 function ProtectedShell() { const { user, loading } = useAuth(); if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Restoring your session…</div>; return user ? <AppShell /> : <Navigate to="/login" replace />; }
 function ProtectedStandalone({children}:{children:ReactNode}){const{user,loading}=useAuth();if(loading)return <p>Restoring session…</p>;return user?children:<Navigate to="/login" replace/>}
 
@@ -101,6 +107,7 @@ export function App() {
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>
+        <Route element={<PublicLayout/>}><Route path="/" element={<LandingPage/>}/><Route path="pricing" element={<PricingPage/>}/><Route path="documentation" element={<DocumentationPage/>}/></Route>
         <Route path="login" element={<AuthPage mode="login" />} />
         <Route path="register" element={<AuthPage mode="register" />} />
         <Route path="verify-email" element={<VerificationResultPage />} />
@@ -110,12 +117,17 @@ export function App() {
         <Route path="mfa-challenge" element={<MfaChallengePage />} />
         <Route path="external-auditor" element={<ProtectedStandalone><ExternalAuditorPage/></ProtectedStandalone>} />
         <Route element={<ProtectedShell />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="settings/sessions" element={<SessionsPage />} />
           <Route path="users/invite" element={<InviteUserPage />} />
           <Route path="settings/mfa" element={<MfaSetupPage />} />
           <Route path="settings/workflows" element={<WorkflowSettingsPage />} />
+          <Route path="settings/integrations" element={<IntegrationsPage />} />
+          <Route path="settings/sso" element={<IntegrationsPage />} />
+          <Route path="automated-checks" element={<AutomatedChecksPage />} />
+          <Route path="profile" element={<ProfilePage/>}/>
+          <Route path="versions/:type/:id" element={<VersionHistoryPage/>}/>
+          <Route path="platform/health" element={<PlatformHealthPage/>}/>
           <Route path="approvals" element={<ApprovalsPage />} />
           <Route path="comments/:resourceType/:resourceId" element={<CommentsPage />} />
           <Route path="reviews/:resourceType/:resourceId" element={<ResourceReviewPage />} />

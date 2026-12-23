@@ -40,6 +40,10 @@ import { scoringDashboardStore } from '@complyos/runtime/scoring-dashboard';
 import { notificationSearchStore } from '@complyos/runtime/notifications-search';
 import { reportImportStore } from '@complyos/runtime/reports-imports';
 import { exportImportHandlers } from '@complyos/runtime/exports-import-handlers';
+import { integrationStore } from '@complyos/runtime/integrations-identity';
+import { securityIngestStore } from '@complyos/runtime/security-ingest';
+import { automatedCheckStore } from '@complyos/runtime/automated-checks';
+import { platformFoundationStore } from '@complyos/runtime/platform-foundation';
 const logger = createLogger();
 try {
   const env = loadEnvironment();
@@ -50,7 +54,7 @@ try {
   const security = securityStore(db, env.auth.accessSecret);
   const app = createApp({
     checkDatabase: () => db.query('SELECT 1'), checkRedis: () => checkRedis(env.redisUrl),
-    submitJob: store.submit, listJobs: store.list, logger, webOrigin: env.webOrigin, nodeEnv: env.nodeEnv, auth, security, governance: governanceApi(db), organizations: organizationStore(db), businessUnits: businessUnitStore(db), departments: departmentStore(db), locations: locationStore(db), frameworks: frameworkStore(db), controls: controlStore(db), programs: programStore(db), risks: riskStore(db), riskWorkflows: riskWorkflowStore(db), assets: assetStore(db), assetWorkflows: assetWorkflowStore(db), vendors: vendorStore(db), vendorWorkflows: vendorWorkflowStore(db), workforce: workforceStore(db), findings: findingStore(db), tasks: taskStore(db), capas: capaStore(db), policies: policyStore(db), policyContent: policyContentStore(db), policyPublishing: policyPublishingStore(db), audits: auditStore(db), auditWorkspace: auditWorkspaceStore(db), scoringDashboard: scoringDashboardStore(db), notificationSearch: notificationSearchStore(db), reportsImports: reportImportStore(db), exportImports: exportImportHandlers(db), administration: administrationStore(db), files: fileStore(db,env.files), evidence: evidenceStore(db), assessments: assessmentStore(db), controlWorkflows: controlWorkflowStore(db), requirementPacks: requirementPackStore(db), authConfig: env.auth,
+    submitJob: store.submit, listJobs: store.list, logger, webOrigin: env.webOrigin, nodeEnv: env.nodeEnv, auth, security, governance: governanceApi(db), organizations: organizationStore(db), businessUnits: businessUnitStore(db), departments: departmentStore(db), locations: locationStore(db), frameworks: frameworkStore(db), controls: controlStore(db), programs: programStore(db), risks: riskStore(db), riskWorkflows: riskWorkflowStore(db), assets: assetStore(db), assetWorkflows: assetWorkflowStore(db), vendors: vendorStore(db), vendorWorkflows: vendorWorkflowStore(db), workforce: workforceStore(db), findings: findingStore(db), tasks: taskStore(db), capas: capaStore(db), policies: policyStore(db), policyContent: policyContentStore(db), policyPublishing: policyPublishingStore(db), audits: auditStore(db), auditWorkspace: auditWorkspaceStore(db), scoringDashboard: scoringDashboardStore(db), notificationSearch: notificationSearchStore(db), reportsImports: reportImportStore(db), exportImports: exportImportHandlers(db), administration: administrationStore(db), files: fileStore(db,env.files), evidence: evidenceStore(db), assessments: assessmentStore(db), controlWorkflows: controlWorkflowStore(db), requirementPacks: requirementPackStore(db), integrations: integrationStore(db,env.auth.accessSecret), securityIngest: securityIngestStore(db), automatedChecks: automatedCheckStore(db), foundation: platformFoundationStore(db), authConfig: env.auth,
   });
   const server = app.listen(env.port, '127.0.0.1', () => logger.info({ port: env.port }, 'ComplyOS API started on 127.0.0.1.'));
   let closing = false;

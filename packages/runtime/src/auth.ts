@@ -189,6 +189,11 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
       const active = await db.query('SELECT "activeOrganizationId" FROM "RefreshTokenFamily" WHERE "id"=$1 AND "userId"=$2', [sessionId, userId]);
       return { ...user.rows[0], activeOrganizationId: active.rows[0]?.activeOrganizationId ?? null, memberships: memberships.rows };
     },
+    async updateProfile(userId: string, input: { displayName: string }) {
+      const name=input.displayName.trim();if(name.length<2||name.length>120)throw new TypeError('Display name must contain 2–120 characters.');
+      const result=await db.query('UPDATE "User" SET "displayName"=$2,"updatedAt"=NOW() WHERE "id"=$1 RETURNING "id","normalizedEmail" AS "email","displayName"',[userId,name]);
+      return result.rows[0];
+    },
     async sessions(userId: string) {
       const result = await db.query('SELECT "id", "ipAddress", "userAgent", "createdAt", "lastSeenAt", "expiresAt" FROM "RefreshTokenFamily" WHERE "userId" = $1 AND "revokedAt" IS NULL AND "expiresAt" > NOW() ORDER BY "lastSeenAt" DESC', [userId]);
       return result.rows;

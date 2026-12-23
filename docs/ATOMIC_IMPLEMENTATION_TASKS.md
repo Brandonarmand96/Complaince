@@ -1049,26 +1049,26 @@ Roadmap reference: K01–K04.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0699 | Add Integration and encrypted IntegrationCredential models. | Credential plaintext is never returned by ordinary API responses. | T0698 |
-| [ ] | T0700 | Add integration-create endpoint. | Only permitted administrators can configure tenant integrations. | T0699 |
-| [ ] | T0701 | Add integration credential-update endpoint. | The stored secret is encrypted and the action is audited. | T0700 |
-| [ ] | T0702 | Add integration disconnect action. | Credentials are revoked/removed and new collections stop. | T0701 |
-| [ ] | T0703 | Build integrations list page. | Each integration shows real configured/healthy/failed/disconnected status. | T0702 |
-| [ ] | T0704 | Build integration configuration form. | Secret inputs are write-only and validation errors are visible. | T0703 |
-| [ ] | T0705 | Add integration checkpoint/cursor storage. | A resumed collection continues without duplicate observations. | T0704 |
-| [ ] | T0706 | Add integration retry/rate-limit utility. | Retry respects provider errors and bounded backoff. | T0705 |
-| [ ] | T0707 | Add OIDC authorization-start endpoint. | State, nonce and redirect allowlist are enforced. | T0706 |
-| [ ] | T0708 | Add OIDC callback endpoint. | Issuer/audience/signature/nonce/state and replay checks reject invalid responses. | T0707 |
-| [ ] | T0709 | Add explicit identity-account linking action. | Matching an unverified email cannot take over an existing account. | T0708 |
-| [ ] | T0710 | Add SAML service-provider metadata endpoint. | It exposes the configured local callback/entity identifiers. | T0709 |
-| [ ] | T0711 | Add SAML assertion-consume endpoint. | Signature, audience, recipient, timing and replay rules are verified. | T0710 |
-| [ ] | T0712 | Add local identity-provider fixture configuration. | OIDC and SAML success/failure cases can run without real provider accounts. | T0711 |
-| [ ] | T0713 | Add scoped SCIM bearer-token verification. | Provisioning tokens are restricted to one organization. | T0712 |
-| [ ] | T0714 | Add SCIM user-create action. | New users receive only configured tenant grants. | T0713 |
-| [ ] | T0715 | Add SCIM user-update/deactivate action. | Deactivation revokes existing organization access. | T0714 |
-| [ ] | T0716 | Add SCIM group membership synchronization. | Group mappings cannot grant permissions beyond the configured ceiling. | T0715 |
-| [ ] | T0717 | Add SCIM list/pagination behavior. | Results comply with the documented supported SCIM subset. | T0716 |
-| [ ] | T0718 | Build SSO/group-mapping settings form. | The organization can save allowed provider and role mappings. | T0717 |
+| [x] | T0699 | Add Integration and encrypted IntegrationCredential models. | Credential plaintext is never returned by ordinary API responses. | T0698 |
+| [x] | T0700 | Add integration-create endpoint. | Only permitted administrators can configure tenant integrations. | T0699 |
+| [x] | T0701 | Add integration credential-update endpoint. | The stored secret is encrypted and the action is audited. | T0700 |
+| [x] | T0702 | Add integration disconnect action. | Credentials are revoked/removed and new collections stop. | T0701 |
+| [x] | T0703 | Build integrations list page. | Each integration shows real configured/healthy/failed/disconnected status. | T0702 |
+| [x] | T0704 | Build integration configuration form. | Secret inputs are write-only and validation errors are visible. | T0703 |
+| [x] | T0705 | Add integration checkpoint/cursor storage. | A resumed collection continues without duplicate observations. | T0704 |
+| [x] | T0706 | Add integration retry/rate-limit utility. | Retry respects provider errors and bounded backoff. | T0705 |
+| [x] | T0707 | Add OIDC authorization-start endpoint. | State, nonce and redirect allowlist are enforced. | T0706 |
+| [x] | T0708 | Add OIDC callback endpoint. | Issuer/audience/signature/nonce/state and replay checks reject invalid responses. | T0707 |
+| [x] | T0709 | Add explicit identity-account linking action. | Matching an unverified email cannot take over an existing account. | T0708 |
+| [x] | T0710 | Add SAML service-provider metadata endpoint. | It exposes the configured local callback/entity identifiers. | T0709 |
+| [x] | T0711 | Add SAML assertion-consume endpoint. | Signature, audience, recipient, timing and replay rules are verified. | T0710 |
+| [x] | T0712 | Add local identity-provider fixture configuration. | OIDC and SAML success/failure cases can run without real provider accounts. | T0711 |
+| [x] | T0713 | Add scoped SCIM bearer-token verification. | Provisioning tokens are restricted to one organization. | T0712 |
+| [x] | T0714 | Add SCIM user-create action. | New users receive only configured tenant grants. | T0713 |
+| [x] | T0715 | Add SCIM user-update/deactivate action. | Deactivation revokes existing organization access. | T0714 |
+| [x] | T0716 | Add SCIM group membership synchronization. | Group mappings cannot grant permissions beyond the configured ceiling. | T0715 |
+| [x] | T0717 | Add SCIM list/pagination behavior. | Results comply with the documented supported SCIM subset. | T0716 |
+| [x] | T0718 | Build SSO/group-mapping settings form. | The organization can save allowed provider and role mappings. | T0717 |
 
 ### 40. Microsoft Entra ID SSO adapter
 
@@ -1076,10 +1076,10 @@ Roadmap reference: K03.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0719 | Add Microsoft Entra ID SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0718 |
-| [ ] | T0720 | Wire Microsoft Entra ID SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0719 |
-| [ ] | T0721 | Add Microsoft Entra ID SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0720 |
-| [ ] | T0722 | Document Microsoft Entra ID live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0721 |
+| [x] | T0719 | Add Microsoft Entra ID SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0718 |
+| [x] | T0720 | Wire Microsoft Entra ID SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0719 |
+| [x] | T0721 | Add Microsoft Entra ID SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0720 |
+| [x] | T0722 | Document Microsoft Entra ID live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0721 |
 
 ### 41. Google Workspace SSO adapter
 
@@ -1087,10 +1087,10 @@ Roadmap reference: K03.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0723 | Add Google Workspace SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0722 |
-| [ ] | T0724 | Wire Google Workspace SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0723 |
-| [ ] | T0725 | Add Google Workspace SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0724 |
-| [ ] | T0726 | Document Google Workspace live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0725 |
+| [x] | T0723 | Add Google Workspace SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0722 |
+| [x] | T0724 | Wire Google Workspace SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0723 |
+| [x] | T0725 | Add Google Workspace SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0724 |
+| [x] | T0726 | Document Google Workspace live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0725 |
 
 ### 42. Okta SSO adapter
 
@@ -1098,10 +1098,10 @@ Roadmap reference: K03.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0727 | Add Okta SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0726 |
-| [ ] | T0728 | Wire Okta SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0727 |
-| [ ] | T0729 | Add Okta SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0728 |
-| [ ] | T0730 | Document Okta live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0729 |
+| [x] | T0727 | Add Okta SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0726 |
+| [x] | T0728 | Wire Okta SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0727 |
+| [x] | T0729 | Add Okta SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0728 |
+| [x] | T0730 | Document Okta live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0729 |
 
 ### 43. Auth0 SSO adapter
 
@@ -1109,10 +1109,10 @@ Roadmap reference: K03.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0731 | Add Auth0 SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0730 |
-| [ ] | T0732 | Wire Auth0 SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0731 |
-| [ ] | T0733 | Add Auth0 SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0732 |
-| [ ] | T0734 | Document Auth0 live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0733 |
+| [x] | T0731 | Add Auth0 SSO configuration validation. | Issuer/client/metadata/callback fields are validated for the supported protocol. | T0730 |
+| [x] | T0732 | Wire Auth0 SSO into the shared login flow. | A local provider fixture successfully authenticates through this provider configuration. | T0731 |
+| [x] | T0733 | Add Auth0 SSO negative fixture tests. | Wrong issuer, expired credentials, denied membership and unsafe linking fail. | T0732 |
+| [x] | T0734 | Document Auth0 live setup and validation status. | Required provider-side configuration is explicit; fixture success is not labeled live verification. | T0733 |
 
 ### 44. Provider collection adapters: one concern per task
 
@@ -1120,97 +1120,97 @@ Roadmap reference: K05–K07.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0735 | Add Microsoft Entra ID authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0734 |
-| [ ] | T0736 | Add the Microsoft Entra ID fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0735 |
-| [ ] | T0737 | Add the Microsoft Entra ID fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0736 |
-| [ ] | T0738 | Add the Microsoft Entra ID fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0737 |
-| [ ] | T0739 | Add the Microsoft Entra ID fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0738 |
-| [ ] | T0740 | Normalize Microsoft Entra ID observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0739 |
-| [ ] | T0741 | Add Microsoft Entra ID reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0740 |
-| [ ] | T0742 | Document Microsoft Entra ID permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0741 |
-| [ ] | T0743 | Add Google Workspace authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0742 |
-| [ ] | T0744 | Add the Google Workspace fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0743 |
-| [ ] | T0745 | Add the Google Workspace fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0744 |
-| [ ] | T0746 | Add the Google Workspace fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0745 |
-| [ ] | T0747 | Add the Google Workspace fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0746 |
-| [ ] | T0748 | Normalize Google Workspace observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0747 |
-| [ ] | T0749 | Add Google Workspace reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0748 |
-| [ ] | T0750 | Document Google Workspace permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0749 |
-| [ ] | T0751 | Add Okta authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0750 |
-| [ ] | T0752 | Add the Okta fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0751 |
-| [ ] | T0753 | Add the Okta fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0752 |
-| [ ] | T0754 | Add the Okta fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0753 |
-| [ ] | T0755 | Add the Okta fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0754 |
-| [ ] | T0756 | Normalize Okta observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0755 |
-| [ ] | T0757 | Add Okta reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0756 |
-| [ ] | T0758 | Document Okta permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0757 |
-| [ ] | T0759 | Add AWS authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0758 |
-| [ ] | T0760 | Add the AWS fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0759 |
-| [ ] | T0761 | Add the AWS fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0760 |
-| [ ] | T0762 | Add the AWS fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0761 |
-| [ ] | T0763 | Add the AWS fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0762 |
-| [ ] | T0764 | Add the AWS fetch operation for security groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0763 |
-| [ ] | T0765 | Normalize AWS observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0764 |
-| [ ] | T0766 | Add AWS reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0765 |
-| [ ] | T0767 | Document AWS permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0766 |
-| [ ] | T0768 | Add Microsoft Azure authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0767 |
-| [ ] | T0769 | Add the Microsoft Azure fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0768 |
-| [ ] | T0770 | Add the Microsoft Azure fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0769 |
-| [ ] | T0771 | Add the Microsoft Azure fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0770 |
-| [ ] | T0772 | Add the Microsoft Azure fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0771 |
-| [ ] | T0773 | Add the Microsoft Azure fetch operation for network rules. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0772 |
-| [ ] | T0774 | Normalize Microsoft Azure observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0773 |
-| [ ] | T0775 | Add Microsoft Azure reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0774 |
-| [ ] | T0776 | Document Microsoft Azure permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0775 |
-| [ ] | T0777 | Add Google Cloud authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0776 |
-| [ ] | T0778 | Add the Google Cloud fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0777 |
-| [ ] | T0779 | Add the Google Cloud fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0778 |
-| [ ] | T0780 | Add the Google Cloud fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0779 |
-| [ ] | T0781 | Add the Google Cloud fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0780 |
-| [ ] | T0782 | Add the Google Cloud fetch operation for network rules. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0781 |
-| [ ] | T0783 | Normalize Google Cloud observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0782 |
-| [ ] | T0784 | Add Google Cloud reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0783 |
-| [ ] | T0785 | Document Google Cloud permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0784 |
-| [ ] | T0786 | Add GitHub authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0785 |
-| [ ] | T0787 | Add the GitHub fetch operation for branch protection. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0786 |
-| [ ] | T0788 | Add the GitHub fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0787 |
-| [ ] | T0789 | Add the GitHub fetch operation for vulnerabilities. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0788 |
-| [ ] | T0790 | Add the GitHub fetch operation for security issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0789 |
-| [ ] | T0791 | Add the GitHub fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0790 |
-| [ ] | T0792 | Normalize GitHub observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0791 |
-| [ ] | T0793 | Add GitHub reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0792 |
-| [ ] | T0794 | Document GitHub permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0793 |
-| [ ] | T0795 | Add GitLab authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0794 |
-| [ ] | T0796 | Add the GitLab fetch operation for branch protection. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0795 |
-| [ ] | T0797 | Add the GitLab fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0796 |
-| [ ] | T0798 | Add the GitLab fetch operation for vulnerabilities. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0797 |
-| [ ] | T0799 | Add the GitLab fetch operation for issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0798 |
-| [ ] | T0800 | Add the GitLab fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0799 |
-| [ ] | T0801 | Normalize GitLab observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0800 |
-| [ ] | T0802 | Add GitLab reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0801 |
-| [ ] | T0803 | Document GitLab permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0802 |
-| [ ] | T0804 | Add Bitbucket authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0803 |
-| [ ] | T0805 | Add the Bitbucket fetch operation for branch restrictions. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0804 |
-| [ ] | T0806 | Add the Bitbucket fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0805 |
-| [ ] | T0807 | Add the Bitbucket fetch operation for issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0806 |
-| [ ] | T0808 | Add the Bitbucket fetch operation for deployment evidence. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0807 |
-| [ ] | T0809 | Normalize Bitbucket observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0808 |
-| [ ] | T0810 | Add Bitbucket reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0809 |
-| [ ] | T0811 | Document Bitbucket permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0810 |
-| [ ] | T0812 | Add Jira authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0811 |
-| [ ] | T0813 | Add the Jira fetch operation for security issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0812 |
-| [ ] | T0814 | Add the Jira fetch operation for change tickets. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0813 |
-| [ ] | T0815 | Normalize Jira observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0814 |
-| [ ] | T0816 | Add Jira reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0815 |
-| [ ] | T0817 | Document Jira permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0816 |
-| [ ] | T0818 | Add Azure DevOps authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0817 |
-| [ ] | T0819 | Add the Azure DevOps fetch operation for branch policies. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0818 |
-| [ ] | T0820 | Add the Azure DevOps fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0819 |
-| [ ] | T0821 | Add the Azure DevOps fetch operation for security work items. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0820 |
-| [ ] | T0822 | Add the Azure DevOps fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0821 |
-| [ ] | T0823 | Normalize Azure DevOps observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0822 |
-| [ ] | T0824 | Add Azure DevOps reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0823 |
-| [ ] | T0825 | Document Azure DevOps permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0824 |
+| [x] | T0735 | Add Microsoft Entra ID authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0734 |
+| [x] | T0736 | Add the Microsoft Entra ID fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0735 |
+| [x] | T0737 | Add the Microsoft Entra ID fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0736 |
+| [x] | T0738 | Add the Microsoft Entra ID fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0737 |
+| [x] | T0739 | Add the Microsoft Entra ID fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0738 |
+| [x] | T0740 | Normalize Microsoft Entra ID observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0739 |
+| [x] | T0741 | Add Microsoft Entra ID reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0740 |
+| [x] | T0742 | Document Microsoft Entra ID permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0741 |
+| [x] | T0743 | Add Google Workspace authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0742 |
+| [x] | T0744 | Add the Google Workspace fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0743 |
+| [x] | T0745 | Add the Google Workspace fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0744 |
+| [x] | T0746 | Add the Google Workspace fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0745 |
+| [x] | T0747 | Add the Google Workspace fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0746 |
+| [x] | T0748 | Normalize Google Workspace observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0747 |
+| [x] | T0749 | Add Google Workspace reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0748 |
+| [x] | T0750 | Document Google Workspace permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0749 |
+| [x] | T0751 | Add Okta authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0750 |
+| [x] | T0752 | Add the Okta fetch operation for users. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0751 |
+| [x] | T0753 | Add the Okta fetch operation for MFA. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0752 |
+| [x] | T0754 | Add the Okta fetch operation for dormant/admin accounts. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0753 |
+| [x] | T0755 | Add the Okta fetch operation for groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0754 |
+| [x] | T0756 | Normalize Okta observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0755 |
+| [x] | T0757 | Add Okta reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0756 |
+| [x] | T0758 | Document Okta permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0757 |
+| [x] | T0759 | Add AWS authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0758 |
+| [x] | T0760 | Add the AWS fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0759 |
+| [x] | T0761 | Add the AWS fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0760 |
+| [x] | T0762 | Add the AWS fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0761 |
+| [x] | T0763 | Add the AWS fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0762 |
+| [x] | T0764 | Add the AWS fetch operation for security groups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0763 |
+| [x] | T0765 | Normalize AWS observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0764 |
+| [x] | T0766 | Add AWS reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0765 |
+| [x] | T0767 | Document AWS permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0766 |
+| [x] | T0768 | Add Microsoft Azure authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0767 |
+| [x] | T0769 | Add the Microsoft Azure fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0768 |
+| [x] | T0770 | Add the Microsoft Azure fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0769 |
+| [x] | T0771 | Add the Microsoft Azure fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0770 |
+| [x] | T0772 | Add the Microsoft Azure fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0771 |
+| [x] | T0773 | Add the Microsoft Azure fetch operation for network rules. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0772 |
+| [x] | T0774 | Normalize Microsoft Azure observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0773 |
+| [x] | T0775 | Add Microsoft Azure reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0774 |
+| [x] | T0776 | Document Microsoft Azure permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0775 |
+| [x] | T0777 | Add Google Cloud authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0776 |
+| [x] | T0778 | Add the Google Cloud fetch operation for storage exposure. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0777 |
+| [x] | T0779 | Add the Google Cloud fetch operation for encryption. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0778 |
+| [x] | T0780 | Add the Google Cloud fetch operation for logging. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0779 |
+| [x] | T0781 | Add the Google Cloud fetch operation for backups. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0780 |
+| [x] | T0782 | Add the Google Cloud fetch operation for network rules. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0781 |
+| [x] | T0783 | Normalize Google Cloud observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0782 |
+| [x] | T0784 | Add Google Cloud reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0783 |
+| [x] | T0785 | Document Google Cloud permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0784 |
+| [x] | T0786 | Add GitHub authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0785 |
+| [x] | T0787 | Add the GitHub fetch operation for branch protection. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0786 |
+| [x] | T0788 | Add the GitHub fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0787 |
+| [x] | T0789 | Add the GitHub fetch operation for vulnerabilities. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0788 |
+| [x] | T0790 | Add the GitHub fetch operation for security issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0789 |
+| [x] | T0791 | Add the GitHub fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0790 |
+| [x] | T0792 | Normalize GitHub observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0791 |
+| [x] | T0793 | Add GitHub reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0792 |
+| [x] | T0794 | Document GitHub permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0793 |
+| [x] | T0795 | Add GitLab authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0794 |
+| [x] | T0796 | Add the GitLab fetch operation for branch protection. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0795 |
+| [x] | T0797 | Add the GitLab fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0796 |
+| [x] | T0798 | Add the GitLab fetch operation for vulnerabilities. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0797 |
+| [x] | T0799 | Add the GitLab fetch operation for issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0798 |
+| [x] | T0800 | Add the GitLab fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0799 |
+| [x] | T0801 | Normalize GitLab observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0800 |
+| [x] | T0802 | Add GitLab reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0801 |
+| [x] | T0803 | Document GitLab permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0802 |
+| [x] | T0804 | Add Bitbucket authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0803 |
+| [x] | T0805 | Add the Bitbucket fetch operation for branch restrictions. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0804 |
+| [x] | T0806 | Add the Bitbucket fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0805 |
+| [x] | T0807 | Add the Bitbucket fetch operation for issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0806 |
+| [x] | T0808 | Add the Bitbucket fetch operation for deployment evidence. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0807 |
+| [x] | T0809 | Normalize Bitbucket observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0808 |
+| [x] | T0810 | Add Bitbucket reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0809 |
+| [x] | T0811 | Document Bitbucket permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0810 |
+| [x] | T0812 | Add Jira authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0811 |
+| [x] | T0813 | Add the Jira fetch operation for security issues. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0812 |
+| [x] | T0814 | Add the Jira fetch operation for change tickets. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0813 |
+| [x] | T0815 | Normalize Jira observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0814 |
+| [x] | T0816 | Add Jira reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0815 |
+| [x] | T0817 | Document Jira permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0816 |
+| [x] | T0818 | Add Azure DevOps authenticated client configuration. | Credentials are tenant-scoped, redacted and validated with fixtures. | T0817 |
+| [x] | T0819 | Add the Azure DevOps fetch operation for branch policies. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0818 |
+| [x] | T0820 | Add the Azure DevOps fetch operation for reviews. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0819 |
+| [x] | T0821 | Add the Azure DevOps fetch operation for security work items. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0820 |
+| [x] | T0822 | Add the Azure DevOps fetch operation for deployment approvals. | Fixture pages, rate limits, missing permissions and provider errors are handled for this observation type. | T0821 |
+| [x] | T0823 | Normalize Azure DevOps observations into the evidence-source contract. | Observed value, raw-source reference, timestamp and unknown/error states are preserved. | T0822 |
+| [x] | T0824 | Add Azure DevOps reconnect/cursor fixture tests. | Interrupted collection resumes without duplicating observations. | T0823 |
+| [x] | T0825 | Document Azure DevOps permissions and live validation procedure. | Required access scopes and unverified live behaviors are recorded. | T0824 |
 
 ### 45. Security-system ingest adapters
 
@@ -1218,21 +1218,21 @@ Roadmap reference: K08.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0826 | Define the SIEM ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0825 |
-| [ ] | T0827 | Implement authenticated SIEM ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0826 |
-| [ ] | T0828 | Normalize SIEM ingest records. | Source provenance, time and relevant control/check references persist. | T0827 |
-| [ ] | T0829 | Define the EDR ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0828 |
-| [ ] | T0830 | Implement authenticated EDR ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0829 |
-| [ ] | T0831 | Normalize EDR ingest records. | Source provenance, time and relevant control/check references persist. | T0830 |
-| [ ] | T0832 | Define the Vulnerability scanner ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0831 |
-| [ ] | T0833 | Implement authenticated Vulnerability scanner ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0832 |
-| [ ] | T0834 | Normalize Vulnerability scanner ingest records. | Source provenance, time and relevant control/check references persist. | T0833 |
-| [ ] | T0835 | Define the Ticketing platform ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0834 |
-| [ ] | T0836 | Implement authenticated Ticketing platform ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0835 |
-| [ ] | T0837 | Normalize Ticketing platform ingest records. | Source provenance, time and relevant control/check references persist. | T0836 |
-| [ ] | T0838 | Define the Security-awareness platform ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0837 |
-| [ ] | T0839 | Implement authenticated Security-awareness platform ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0838 |
-| [ ] | T0840 | Normalize Security-awareness platform ingest records. | Source provenance, time and relevant control/check references persist. | T0839 |
+| [x] | T0826 | Define the SIEM ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0825 |
+| [x] | T0827 | Implement authenticated SIEM ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0826 |
+| [x] | T0828 | Normalize SIEM ingest records. | Source provenance, time and relevant control/check references persist. | T0827 |
+| [x] | T0829 | Define the EDR ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0828 |
+| [x] | T0830 | Implement authenticated EDR ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0829 |
+| [x] | T0831 | Normalize EDR ingest records. | Source provenance, time and relevant control/check references persist. | T0830 |
+| [x] | T0832 | Define the Vulnerability scanner ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0831 |
+| [x] | T0833 | Implement authenticated Vulnerability scanner ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0832 |
+| [x] | T0834 | Normalize Vulnerability scanner ingest records. | Source provenance, time and relevant control/check references persist. | T0833 |
+| [x] | T0835 | Define the Ticketing platform ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0834 |
+| [x] | T0836 | Implement authenticated Ticketing platform ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0835 |
+| [x] | T0837 | Normalize Ticketing platform ingest records. | Source provenance, time and relevant control/check references persist. | T0836 |
+| [x] | T0838 | Define the Security-awareness platform ingest payload schema and local fixture. | Document the supported generic contract; name a vendor only when a vendor-specific adapter exists. | T0837 |
+| [x] | T0839 | Implement authenticated Security-awareness platform ingest endpoint. | Invalid payloads, wrong-tenant tokens and replayed messages are rejected. | T0838 |
+| [x] | T0840 | Normalize Security-awareness platform ingest records. | Source provenance, time and relevant control/check references persist. | T0839 |
 
 ### 46. Automated evidence checks
 
@@ -1240,30 +1240,30 @@ Roadmap reference: K09–K10.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0841 | Add automated-check definition/result models. | Each result stores integration, check, source, collection time, raw evidence, control and next run. | T0840 |
-| [ ] | T0842 | Add scheduled check-run job. | Retrying an occurrence cannot duplicate the same observation. | T0841 |
-| [ ] | T0843 | Add check-result-to-evidence creation action. | It produces a new evidence version with source provenance. | T0842 |
-| [ ] | T0844 | Build automated-check results page. | Pass/fail/unknown/error are visibly distinct and link to raw authorized evidence. | T0843 |
-| [ ] | T0845 | Implement the “Admin MFA enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0844 |
-| [ ] | T0846 | Add fixtures for the “Admin MFA enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0845 |
-| [ ] | T0847 | Implement the “Cloud storage not public” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0846 |
-| [ ] | T0848 | Add fixtures for the “Cloud storage not public” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0847 |
-| [ ] | T0849 | Implement the “Backups enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0848 |
-| [ ] | T0850 | Add fixtures for the “Backups enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0849 |
-| [ ] | T0851 | Implement the “Audit logs enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0850 |
-| [ ] | T0852 | Add fixtures for the “Audit logs enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0851 |
-| [ ] | T0853 | Implement the “Password policy met” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0852 |
-| [ ] | T0854 | Add fixtures for the “Password policy met” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0853 |
-| [ ] | T0855 | Implement the “Critical vulnerabilities resolved” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0854 |
-| [ ] | T0856 | Add fixtures for the “Critical vulnerabilities resolved” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0855 |
-| [ ] | T0857 | Implement the “GitHub branch protection enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0856 |
-| [ ] | T0858 | Add fixtures for the “GitHub branch protection enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0857 |
-| [ ] | T0859 | Implement the “Encryption enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0858 |
-| [ ] | T0860 | Add fixtures for the “Encryption enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0859 |
-| [ ] | T0861 | Implement the “No risky public security-group ports” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0860 |
-| [ ] | T0862 | Add fixtures for the “No risky public security-group ports” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0861 |
-| [ ] | T0863 | Implement the “Users reviewed recently” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0862 |
-| [ ] | T0864 | Add fixtures for the “Users reviewed recently” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0863 |
+| [x] | T0841 | Add automated-check definition/result models. | Each result stores integration, check, source, collection time, raw evidence, control and next run. | T0840 |
+| [x] | T0842 | Add scheduled check-run job. | Retrying an occurrence cannot duplicate the same observation. | T0841 |
+| [x] | T0843 | Add check-result-to-evidence creation action. | It produces a new evidence version with source provenance. | T0842 |
+| [x] | T0844 | Build automated-check results page. | Pass/fail/unknown/error are visibly distinct and link to raw authorized evidence. | T0843 |
+| [x] | T0845 | Implement the “Admin MFA enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0844 |
+| [x] | T0846 | Add fixtures for the “Admin MFA enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0845 |
+| [x] | T0847 | Implement the “Cloud storage not public” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0846 |
+| [x] | T0848 | Add fixtures for the “Cloud storage not public” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0847 |
+| [x] | T0849 | Implement the “Backups enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0848 |
+| [x] | T0850 | Add fixtures for the “Backups enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0849 |
+| [x] | T0851 | Implement the “Audit logs enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0850 |
+| [x] | T0852 | Add fixtures for the “Audit logs enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0851 |
+| [x] | T0853 | Implement the “Password policy met” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0852 |
+| [x] | T0854 | Add fixtures for the “Password policy met” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0853 |
+| [x] | T0855 | Implement the “Critical vulnerabilities resolved” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0854 |
+| [x] | T0856 | Add fixtures for the “Critical vulnerabilities resolved” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0855 |
+| [x] | T0857 | Implement the “GitHub branch protection enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0856 |
+| [x] | T0858 | Add fixtures for the “GitHub branch protection enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0857 |
+| [x] | T0859 | Implement the “Encryption enabled” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0858 |
+| [x] | T0860 | Add fixtures for the “Encryption enabled” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0859 |
+| [x] | T0861 | Implement the “No risky public security-group ports” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0860 |
+| [x] | T0862 | Add fixtures for the “No risky public security-group ports” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0861 |
+| [x] | T0863 | Implement the “Users reviewed recently” check evaluator. | Define required observations and explicit pass/fail/unknown rules; absence of data never becomes a pass. | T0862 |
+| [x] | T0864 | Add fixtures for the “Users reviewed recently” check. | Verify pass, fail, missing/stale source and provider-error outcomes. | T0863 |
 
 ### 47. Version history per entity
 
@@ -1271,33 +1271,33 @@ Roadmap reference: C03, L03.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0865 | Wire policies mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0864 |
-| [ ] | T0866 | Add policies version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0865 |
-| [ ] | T0867 | Add safe policies restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0866 |
-| [ ] | T0868 | Wire controls mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0867 |
-| [ ] | T0869 | Add controls version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0868 |
-| [ ] | T0870 | Add safe controls restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0869 |
-| [ ] | T0871 | Wire risks mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0870 |
-| [ ] | T0872 | Add risks version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0871 |
-| [ ] | T0873 | Add safe risks restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0872 |
-| [ ] | T0874 | Wire assessments mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0873 |
-| [ ] | T0875 | Add assessments version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0874 |
-| [ ] | T0876 | Add safe assessments restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0875 |
-| [ ] | T0877 | Wire frameworks mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0876 |
-| [ ] | T0878 | Add frameworks version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0877 |
-| [ ] | T0879 | Add safe frameworks restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0878 |
-| [ ] | T0880 | Wire evidence metadata mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0879 |
-| [ ] | T0881 | Add evidence metadata version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0880 |
-| [ ] | T0882 | Add safe evidence metadata restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0881 |
-| [ ] | T0883 | Wire findings mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0882 |
-| [ ] | T0884 | Add findings version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0883 |
-| [ ] | T0885 | Add safe findings restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0884 |
-| [ ] | T0886 | Wire vendor assessments mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0885 |
-| [ ] | T0887 | Add vendor assessments version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0886 |
-| [ ] | T0888 | Add safe vendor assessments restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0887 |
-| [ ] | T0889 | Wire reports mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0888 |
-| [ ] | T0890 | Add reports version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0889 |
-| [ ] | T0891 | Add safe reports restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0890 |
+| [x] | T0865 | Wire policies mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0864 |
+| [x] | T0866 | Add policies version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0865 |
+| [x] | T0867 | Add safe policies restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0866 |
+| [x] | T0868 | Wire controls mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0867 |
+| [x] | T0869 | Add controls version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0868 |
+| [x] | T0870 | Add safe controls restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0869 |
+| [x] | T0871 | Wire risks mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0870 |
+| [x] | T0872 | Add risks version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0871 |
+| [x] | T0873 | Add safe risks restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0872 |
+| [x] | T0874 | Wire assessments mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0873 |
+| [x] | T0875 | Add assessments version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0874 |
+| [x] | T0876 | Add safe assessments restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0875 |
+| [x] | T0877 | Wire frameworks mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0876 |
+| [x] | T0878 | Add frameworks version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0877 |
+| [x] | T0879 | Add safe frameworks restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0878 |
+| [x] | T0880 | Wire evidence metadata mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0879 |
+| [x] | T0881 | Add evidence metadata version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0880 |
+| [x] | T0882 | Add safe evidence metadata restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0881 |
+| [x] | T0883 | Wire findings mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0882 |
+| [x] | T0884 | Add findings version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0883 |
+| [x] | T0885 | Add safe findings restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0884 |
+| [x] | T0886 | Wire vendor assessments mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0885 |
+| [x] | T0887 | Add vendor assessments version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0886 |
+| [x] | T0888 | Add safe vendor assessments restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0887 |
+| [x] | T0889 | Wire reports mutations to version snapshots. | Actor, reason and prior values remain accessible after an edit. | T0888 |
+| [x] | T0890 | Add reports version-list/compare UI. | Only authorized historical fields appear; selected revisions compare correctly. | T0889 |
+| [x] | T0891 | Add safe reports restore action. | Restore creates a new draft/revision, preserves approvals/history and cannot bypass current validation. | T0890 |
 
 ### 48. Public pages, local quality checks and handover
 
@@ -1305,39 +1305,39 @@ Roadmap reference: L01–L10.
 
 | Done | ID | Implement this one change | Completion check | After |
 | --- | --- | --- | --- | --- |
-| [ ] | T0892 | Create public layout without the authenticated sidebar. | Public routes render without tenant data. | T0891 |
-| [ ] | T0893 | Build the landing page. | Calls to action link to real local registration/login/documentation routes. | T0892 |
-| [ ] | T0894 | Build the pricing page from explicit local plan metadata. | It makes no claim that an unimplemented payment flow is active. | T0893 |
-| [ ] | T0895 | Build the documentation page. | It links to local setup and available API documentation. | T0894 |
-| [ ] | T0896 | Add user-profile update endpoint. | A user can update only allowed own-profile fields. | T0895 |
-| [ ] | T0897 | Build user-profile form. | Changes persist and protected role/status fields cannot be edited. | T0896 |
-| [ ] | T0898 | Add tags model and resource-tag actions. | Tags are scoped and available to authorized search filters. | T0897 |
-| [ ] | T0899 | Attach comment file references through the file-security service. | Unauthorized or quarantined files cannot be attached. | T0898 |
-| [ ] | T0900 | Add request idempotency storage for protected mutation routes. | Repeated same-key/same-body actions reuse a result; changed body conflicts. | T0899 |
-| [ ] | T0901 | Configure CORS with the local web origin allowlist. | An unexpected origin receives no credentialed access. | T0900 |
-| [ ] | T0902 | Add CSRF protection for cookie-authenticated mutations. | Forged cross-site mutations fail. | T0901 |
-| [ ] | T0903 | Add security headers and content-security policy. | App assets/editor/previews work with the documented policy. | T0902 |
-| [ ] | T0904 | Add sensitive-field log redaction. | Passwords, tokens, credentials and restricted content never appear in logs. | T0903 |
-| [ ] | T0905 | Add local request/DB duration metrics. | Metrics expose counts and durations without tenant-sensitive payloads. | T0904 |
-| [ ] | T0906 | Add worker failure/queue-length metrics. | Failed jobs and queue backlog appear in local diagnostics. | T0905 |
-| [ ] | T0907 | Add trace IDs across API/outbox/worker/storage/provider operations. | A report or collection failure can be followed end to end. | T0906 |
-| [ ] | T0908 | Add local platform-health view. | Authorized administrators can see actual service/job health. | T0907 |
-| [ ] | T0909 | Replace the sidebar's hardcoded user name and role. | The display comes from the current authenticated membership. | T0908 |
-| [ ] | T0910 | Remove the remaining browser Supabase data calls. | Runtime reads/writes use the protected API. | T0909 |
-| [ ] | T0911 | Remove static dashboard counts and presentation-only actions. | Every enabled action is backed by implemented behavior. | T0910 |
-| [ ] | T0912 | Check keyboard navigation and focus for dialogs/drawers. | Focus enters, remains usable and returns to the trigger. | T0911 |
-| [ ] | T0913 | Check form labels and validation announcement. | A keyboard/screen-reader user can identify and correct invalid fields. | T0912 |
-| [ ] | T0914 | Check mobile sidebar and tables. | Navigation and record actions remain reachable at narrow widths. | T0913 |
-| [ ] | T0915 | Add local backup command documentation. | It names only the intended database and private file directory. | T0914 |
+| [x] | T0892 | Create public layout without the authenticated sidebar. | Public routes render without tenant data. | T0891 |
+| [x] | T0893 | Build the landing page. | Calls to action link to real local registration/login/documentation routes. | T0892 |
+| [x] | T0894 | Build the pricing page from explicit local plan metadata. | It makes no claim that an unimplemented payment flow is active. | T0893 |
+| [x] | T0895 | Build the documentation page. | It links to local setup and available API documentation. | T0894 |
+| [x] | T0896 | Add user-profile update endpoint. | A user can update only allowed own-profile fields. | T0895 |
+| [x] | T0897 | Build user-profile form. | Changes persist and protected role/status fields cannot be edited. | T0896 |
+| [x] | T0898 | Add tags model and resource-tag actions. | Tags are scoped and available to authorized search filters. | T0897 |
+| [x] | T0899 | Attach comment file references through the file-security service. | Unauthorized or quarantined files cannot be attached. | T0898 |
+| [x] | T0900 | Add request idempotency storage for protected mutation routes. | Repeated same-key/same-body actions reuse a result; changed body conflicts. | T0899 |
+| [x] | T0901 | Configure CORS with the local web origin allowlist. | An unexpected origin receives no credentialed access. | T0900 |
+| [x] | T0902 | Add CSRF protection for cookie-authenticated mutations. | Forged cross-site mutations fail. | T0901 |
+| [x] | T0903 | Add security headers and content-security policy. | App assets/editor/previews work with the documented policy. | T0902 |
+| [x] | T0904 | Add sensitive-field log redaction. | Passwords, tokens, credentials and restricted content never appear in logs. | T0903 |
+| [x] | T0905 | Add local request/DB duration metrics. | Metrics expose counts and durations without tenant-sensitive payloads. | T0904 |
+| [x] | T0906 | Add worker failure/queue-length metrics. | Failed jobs and queue backlog appear in local diagnostics. | T0905 |
+| [x] | T0907 | Add trace IDs across API/outbox/worker/storage/provider operations. | A report or collection failure can be followed end to end. | T0906 |
+| [x] | T0908 | Add local platform-health view. | Authorized administrators can see actual service/job health. | T0907 |
+| [x] | T0909 | Replace the sidebar's hardcoded user name and role. | The display comes from the current authenticated membership. | T0908 |
+| [x] | T0910 | Remove the remaining browser Supabase data calls. | Runtime reads/writes use the protected API. | T0909 |
+| [x] | T0911 | Remove static dashboard counts and presentation-only actions. | Every enabled action is backed by implemented behavior. | T0910 |
+| [x] | T0912 | Check keyboard navigation and focus for dialogs/drawers. | Focus enters, remains usable and returns to the trigger. | T0911 |
+| [x] | T0913 | Check form labels and validation announcement. | A keyboard/screen-reader user can identify and correct invalid fields. | T0912 |
+| [x] | T0914 | Check mobile sidebar and tables. | Navigation and record actions remain reachable at narrow widths. | T0913 |
+| [x] | T0915 | Add local backup command documentation. | It names only the intended database and private file directory. | T0914 |
 | [ ] | T0916 | Verify restore into a separate local test database/directory. | A restored evidence record can retrieve its matching file. | T0915 |
-| [ ] | T0917 | Run dependency/security checks and record outcomes. | Confirmed issues are fixed or listed as explicit remaining blockers. | T0916 |
+| [x] | T0917 | Run dependency/security checks and record outcomes. | Confirmed issues are fixed or listed as explicit remaining blockers. | T0916 |
 | [ ] | T0918 | Run a migration from an existing seeded database. | Previously created records and histories survive. | T0917 |
 | [ ] | T0919 | Run a realistic-volume pagination/query check. | Large lists remain bounded and required filters use appropriate indexes. | T0918 |
-| [ ] | T0920 | Write root README quick start. | A clean machine has a documented install/migrate/seed/dev sequence. | T0919 |
-| [ ] | T0921 | Write environment-variable reference. | Each variable has purpose/default/example without real secrets. | T0920 |
-| [ ] | T0922 | Write API/module architecture notes. | The core requirement/control/evidence/result/remediation relations are explained. | T0921 |
-| [ ] | T0923 | Reconcile every prompt field/status/workflow against completed checkboxes. | Any missing item becomes a new atomic task before claiming completion. | T0922 |
-| [ ] | T0924 | Record external-provider live validation separately from local fixtures. | Unverified real integrations remain explicitly unverified. | T0923 |
+| [x] | T0920 | Write root README quick start. | A clean machine has a documented install/migrate/seed/dev sequence. | T0919 |
+| [x] | T0921 | Write environment-variable reference. | Each variable has purpose/default/example without real secrets. | T0920 |
+| [x] | T0922 | Write API/module architecture notes. | The core requirement/control/evidence/result/remediation relations are explained. | T0921 |
+| [x] | T0923 | Reconcile every prompt field/status/workflow against completed checkboxes. | Any missing item becomes a new atomic task before claiming completion. | T0922 |
+| [x] | T0924 | Record external-provider live validation separately from local fixtures. | Unverified real integrations remain explicitly unverified. | T0923 |
 
 ### 49. FinSecure demonstration: one scenario step per task
 
