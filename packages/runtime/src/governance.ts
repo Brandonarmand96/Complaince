@@ -12,7 +12,7 @@ export function governanceStore(db: Database) {
   };
   return {
     async grantClientAccess(context: TenantContext, consultantMembershipId: string, parentOrganizationId: string, expiresAt?: Date) {
-      if (!context.permissions.includes('organization.manage')) throw new TenantAccessDenied();
+      if (!context.permissions.includes('organization:manage')) throw new TenantAccessDenied();
       const result = await db.query(`INSERT INTO "ConsultingClientGrant" ("id","consultantMembershipId","parentOrganizationId","clientOrganizationId","grantedByMembershipId","expiresAt")
         VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT ("consultantMembershipId","clientOrganizationId") DO UPDATE SET "revokedAt"=NULL,"expiresAt"=EXCLUDED."expiresAt","grantedByMembershipId"=EXCLUDED."grantedByMembershipId" RETURNING *`,
       [randomUUID(), consultantMembershipId, parentOrganizationId, context.organizationId, context.membershipId, expiresAt ?? null]);
@@ -59,7 +59,7 @@ export function governanceStore(db: Database) {
     async listAudit(context: TenantContext, input: { action?: string; resourceType?: string; actorUserId?: string; limit?: number; before?: Date }) {
       if (!context.permissions.includes('organization:manage') && !context.permissions.includes('audits:manage')) throw new TenantAccessDenied();
       const limit = Math.min(Math.max(input.limit ?? 50, 1), 100);
-      const result = await db.query(`SELECT "id","actorUserId","action","resourceType","resourceId","before","after","requestId","createdAt" FROM "AuditLog"
+      const result = await db.query(`SELECT "id","actorUserId",(SELECT "displayName" FROM "User" u WHERE u."id"="AuditLog"."actorUserId") AS "actorName","action","resourceType","resourceId","before","after","requestId","createdAt" FROM "AuditLog"
         WHERE "organizationId"=$1 AND ($2::text IS NULL OR "action"=$2) AND ($3::text IS NULL OR "resourceType"=$3) AND ($4::uuid IS NULL OR "actorUserId"=$4) AND ($5::timestamptz IS NULL OR "createdAt"<$5)
         ORDER BY "createdAt" DESC,"id" DESC LIMIT $6`, [context.organizationId, input.action ?? null, input.resourceType ?? null, input.actorUserId ?? null, input.before ?? null, limit]);
       return result.rows;
@@ -77,7 +77,7 @@ export async function publishEvent(query: Database['query'], event: { organizati
   return id;
 }
 
-export const domainEventTypes = ['CONTROL_STATUS_CHANGED','EVIDENCE_SUBMITTED','EVIDENCE_REVIEWED','ASSESSMENT_COMPLETED','FINDING_CREATED','FINDING_STATUS_CHANGED','TASK_ASSIGNED','TASK_OVERDUE','RISK_ACCEPTED','POLICY_PUBLISHED','AUDIT_COMPLETED'] as const;
+export const domainEventTypes = ['CONTROL_STATUS_CHANGED','EVIDENCE_SUBMITTED','EVIDENCE_REVIEWED','ASSESSMENT_COMPLETED','FINDING_CREATED','FINDING_STATUS_CHANGED','TASK_ASSIGNED','TASK_OVERDUE','RISK_ACCEPTED','POLICY_PUBLISHED','AUDIT_COMPLETED','CONTROL_ASSIGNED','EVIDENCE_REQUESTED','EVIDENCE_REJECTED','EVIDENCE_EXPIRING','ASSESSMENT_DUE','AUDIT_SCHEDULED','FINDING_RAISED','CAPA_OVERDUE','POLICY_APPROVAL_REQUESTED','POLICY_ACKNOWLEDGMENT_REQUESTED','RISK_REVIEW_DUE','VENDOR_CERTIFICATE_EXPIRING'] as const;
 export function validateDomainEvent(type: string, payload: unknown) {
   if (!(domainEventTypes as readonly string[]).includes(type) || !payload || typeof payload !== 'object' || Array.isArray(payload)) throw new TypeError('Unsupported event type or payload.');
 }
@@ -118,3 +118,7 @@ export async function restoreEntityVersion(query: Database['query'], input: { or
   const version = await appendEntityVersion(query, { ...input, snapshot: source.rows[0].snapshot });
   return { version, snapshot: source.rows[0].snapshot };
 }
+
+/** An audit writer for one kind of record. Pass the query of the surrounding transaction. */
+export const auditTrail = (query: Database['query'], resourceType: string) => (context: TenantContext, action: string, resourceId: string, after?: unknown) =>
+  appendAudit(query, { organizationId: context.organizationId, actorUserId: context.userId, actorMembershipId: context.membershipId, action, resourceType, resourceId, after, requestId: 'runtime' });

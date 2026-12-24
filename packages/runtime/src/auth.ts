@@ -8,6 +8,10 @@ import type { Mailer } from './mail.js';
 import { decryptSecret, verifyTotp } from './mfa.js';
 import { enforcePasswordPolicy } from './security.js';
 
+/** Two tabs may refresh with the same cookie at nearly the same moment. Inside this window that is not theft. */
+const REFRESH_GRACE_MS = 15_000;
+const MFA_ATTEMPTS = 5;
+const INVALID_HASH = argon2.hash(randomBytes(16).toString('hex'), { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 });
 export interface AuthConfig {
   accessSecret: string;
   issuer: string;
@@ -33,6 +37,7 @@ export class AccountUnavailable extends Error {}
 export class InvalidVerificationToken extends Error {}
 export class InvalidPasswordResetToken extends Error {}
 export class InvitationForbidden extends Error {}
+export class InvitationConflict extends Error {}
 export class InvalidInvitationToken extends Error {}
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
@@ -102,7 +107,7 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
     const tokenId = randomUUID();
     const refreshToken = newRefreshSecret();
     const expiresAt = new Date(Date.now() + config.refreshTtlSeconds * 1000);
-    await client.query('INSERT INTO "RefreshTokenFamily" ("id", "userId", "expiresAt", "ipAddress", "userAgent", "activeOrganizationId") VALUES ($1, $2, $3, $4, $5, (SELECT "organizationId" FROM "OrganizationMembership" WHERE "userId" = $2 AND "status" = \'ACTIVE\' ORDER BY "createdAt" LIMIT 1))', [familyId, user.id, expiresAt, context?.ipAddress ?? null, context?.userAgent ?? null]);
+    await client.query('INSERT INTO "RefreshTokenFamily" ("id", "userId", "expiresAt", "ipAddress", "userAgent", "activeOrganizationId") VALUES ($1, $2, $3, $4, $5, (SELECT m."organizationId" FROM "OrganizationMembership" m JOIN "Organization" o ON o."id" = m."organizationId" WHERE m."userId" = $2 AND m."status" = \'ACTIVE\' AND o."disabledAt" IS NULL ORDER BY m."createdAt" LIMIT 1))', [familyId, user.id, expiresAt, context?.ipAddress ?? null, context?.userAgent ?? null]);
     await client.query('INSERT INTO "RefreshToken" ("id", "familyId", "tokenHash", "expiresAt") VALUES ($1, $2, $3, $4)', [tokenId, familyId, refreshHash(refreshToken), expiresAt]);
     return { accessToken: await issueAccessToken(config, user.id, familyId), refreshToken, expiresIn: config.accessTtlSeconds, user };
   }
@@ -131,7 +136,7 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
       const email = normalizeEmail(input.email);
       const result = await db.query('SELECT "id", "normalizedEmail" AS "email", "displayName", "passwordHash", "status", "failedLoginCount", "lockedUntil" FROM "User" WHERE "normalizedEmail" = $1', [email]);
       const user = result.rows[0];
-      if (!user?.passwordHash) { await transaction(db, client => loginHistory(client, null, email, 'INVALID_CREDENTIALS', context)); throw new InvalidCredentials(); }
+      if (!user?.passwordHash) { await verifyPassword(await INVALID_HASH, input.password); await transaction(db, client => loginHistory(client, null, email, 'INVALID_CREDENTIALS', context)); throw new InvalidCredentials(); }
       if (user.status !== 'ACTIVE') { await transaction(db, client => loginHistory(client, user.id, email, 'ACCOUNT_DISABLED', context)); throw new AccountUnavailable(); }
       if (user.lockedUntil && new Date(user.lockedUntil) > new Date()) { await transaction(db, client => loginHistory(client, user.id, email, 'LOCKED', context)); throw new AccountUnavailable(); }
       if (!(await verifyPassword(user.passwordHash, input.password))) {
@@ -163,13 +168,14 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
         const token = result.rows[0];
         if (!token) throw new InvalidRefreshToken();
         const inactive = new Date(token.lastSeenAt).getTime() < Date.now() - (config.inactivityTimeoutSeconds ?? 1800) * 1000;
-        if (token.usedAt || token.revokedAt || token.familyRevokedAt || token.status !== 'ACTIVE' || inactive) {
+        const replayed = token.usedAt && new Date(token.usedAt).getTime() < Date.now() - REFRESH_GRACE_MS;
+        if (replayed || token.revokedAt || token.familyRevokedAt || token.status !== 'ACTIVE' || inactive) {
           await client.query('UPDATE "RefreshTokenFamily" SET "revokedAt" = COALESCE("revokedAt", NOW()) WHERE "id" = $1', [token.familyId]);
           await client.query('UPDATE "RefreshToken" SET "revokedAt" = COALESCE("revokedAt", NOW()) WHERE "familyId" = $1', [token.familyId]);
           return { replayed: true } as const;
         }
         if (new Date(token.expiresAt) <= new Date() || new Date(token.familyExpiresAt) <= new Date()) throw new InvalidRefreshToken();
-        await client.query('UPDATE "RefreshToken" SET "usedAt" = NOW() WHERE "id" = $1', [token.id]);
+        await client.query('UPDATE "RefreshToken" SET "usedAt" = COALESCE("usedAt", NOW()) WHERE "id" = $1', [token.id]);
         const nextSecret = newRefreshSecret();
         await client.query('INSERT INTO "RefreshToken" ("id", "familyId", "tokenHash", "expiresAt") VALUES ($1, $2, $3, $4)', [randomUUID(), token.familyId, refreshHash(nextSecret), token.familyExpiresAt]);
         await client.query('UPDATE "RefreshTokenFamily" SET "lastSeenAt" = NOW() WHERE "id" = $1', [token.familyId]);
@@ -183,11 +189,16 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
     },
     async me(userId: string, sessionId: string) {
       await this.validateAccess(userId, sessionId);
-      await db.query('UPDATE "RefreshTokenFamily" SET "lastSeenAt" = NOW() WHERE "id" = $1 AND "userId" = $2', [sessionId, userId]);
       const user = await db.query('SELECT "id", "normalizedEmail" AS "email", "displayName", "emailVerifiedAt" FROM "User" WHERE "id" = $1', [userId]);
       const memberships = await db.query('SELECT m."id", m."organizationId", o."name" AS "organizationName", m."status", COALESCE(array_agg(r."name") FILTER (WHERE r."id" IS NOT NULL), ARRAY[]::TEXT[]) AS roles FROM "OrganizationMembership" m JOIN "Organization" o ON o."id" = m."organizationId" LEFT JOIN "MembershipRole" mr ON mr."membershipId" = m."id" LEFT JOIN "Role" r ON r."id" = mr."roleId" WHERE m."userId" = $1 GROUP BY m."id", o."name" ORDER BY o."name"', [userId]);
-      const active = await db.query('SELECT "activeOrganizationId" FROM "RefreshTokenFamily" WHERE "id"=$1 AND "userId"=$2', [sessionId, userId]);
-      return { ...user.rows[0], activeOrganizationId: active.rows[0]?.activeOrganizationId ?? null, memberships: memberships.rows };
+      const active = await db.query(`SELECT f."activeOrganizationId",m."id" AS "membershipId",o."disabledAt" IS NOT NULL AS "organizationDisabled",COALESCE(array_agg(DISTINCT p."key") FILTER (WHERE p."key" IS NOT NULL), ARRAY[]::TEXT[]) AS permissions,
+        COALESCE(bool_or(s."requireMfa"),false) OR COALESCE(bool_or(sp."mfaRequired"),false) AS "mfaRequired",EXISTS(SELECT 1 FROM "MfaEnrollment" e WHERE e."userId"=$2 AND e."status"='ACTIVE') AS "mfaEnabled",EXISTS(SELECT 1 FROM "PlatformAdministrator" a WHERE a."userId"=$2) AS "platformAdministrator",
+        max(s."dateFormat") AS "dateFormat",max(o."timezone") AS timezone
+        FROM "RefreshTokenFamily" f LEFT JOIN "Organization" o ON o."id"=f."activeOrganizationId" LEFT JOIN "OrganizationMembership" m ON m."organizationId"=o."id" AND m."userId"=f."userId" AND m."status"='ACTIVE'
+        LEFT JOIN "MembershipRole" mr ON mr."membershipId"=m."id" LEFT JOIN "RolePermission" rp ON rp."roleId"=mr."roleId" LEFT JOIN "Permission" p ON p."id"=rp."permissionId"
+        LEFT JOIN "OrganizationSettings" s ON s."organizationId"=o."id" LEFT JOIN "OrganizationSecurityPolicy" sp ON sp."organizationId"=o."id"
+        WHERE f."id"=$1 AND f."userId"=$2 GROUP BY f."activeOrganizationId",m."id",o."disabledAt"`, [sessionId, userId]);
+      return { ...user.rows[0], activeOrganizationId: null, permissions: [], ...active.rows[0], sessionId, memberships: memberships.rows };
     },
     async updateProfile(userId: string, input: { displayName: string }) {
       const name=input.displayName.trim();if(name.length<2||name.length>120)throw new TypeError('Display name must contain 2–120 characters.');
@@ -205,6 +216,8 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
     async validateAccess(userId: string, sessionId: string) {
       const result = await db.query('SELECT 1 FROM "User" u JOIN "RefreshTokenFamily" f ON f."userId" = u."id" WHERE u."id" = $1 AND f."id" = $2 AND u."status" = \'ACTIVE\' AND f."revokedAt" IS NULL AND f."expiresAt" > NOW() AND f."lastSeenAt" > NOW() - ($3 * INTERVAL \'1 second\')', [userId, sessionId, config.inactivityTimeoutSeconds ?? 1800]);
       if (!result.rowCount) throw new InvalidCredentials();
+      // Working in the app keeps the session alive. Once a minute is often enough.
+      await db.query('UPDATE "RefreshTokenFamily" SET "lastSeenAt" = NOW() WHERE "id" = $1 AND "lastSeenAt" < NOW() - INTERVAL \'1 minute\'', [sessionId]);
     },
     async requestEmailVerification(emailInput: string) {
       const email = normalizeEmail(emailInput);
@@ -260,7 +273,10 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
       const context = await invitationContext(userId, input.organizationId);
       if (!input.roleIds.length || input.roleIds.some(id => !context.roles.some(role => role.id === id))) throw new InvitationForbidden();
       const secret = randomBytes(32).toString('base64url');
+      const suspended = await db.query('SELECT 1 FROM "OrganizationMembership" m JOIN "User" u ON u."id"=m."userId" WHERE m."organizationId"=$1 AND u."normalizedEmail"=$2', [input.organizationId, normalizeEmail(input.email)]);
+      if (suspended.rowCount) throw new InvitationConflict('This person already belongs to the organization. Change their role or status on the Users page.');
       const invitation = await transaction(db, async client => {
+        await client.query('UPDATE "Invitation" SET "status"=\'REVOKED\',"updatedAt"=NOW() WHERE "organizationId"=$1 AND "normalizedEmail"=$2 AND "status"=\'PENDING\'', [input.organizationId, normalizeEmail(input.email)]);
         const id = randomUUID();
         await client.query('INSERT INTO "Invitation" ("id", "organizationId", "email", "tokenHash", "expiresAt", "createdByMembershipId") VALUES ($1, $2, $3, $4, NOW() + INTERVAL \'7 days\', $5)', [id, input.organizationId, input.email, refreshHash(secret), context.membershipId]);
         for (const roleId of [...new Set(input.roleIds)]) await client.query('INSERT INTO "InvitationRole" ("invitationId", "roleId", "organizationId") VALUES ($1, $2, $3)', [id, roleId, input.organizationId]);
@@ -268,6 +284,32 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
       });
       await options.mailer?.send({ to: normalizeEmail(input.email), subject: 'You are invited to ComplyOS', text: `${options.webOrigin ?? 'http://127.0.0.1:5173'}/accept-invitation?token=${encodeURIComponent(secret)}` });
       return invitation;
+    },
+    async invitations(userId: string, organizationId: string) {
+      await invitationContext(userId, organizationId);
+      return (await db.query('SELECT i."id",i."normalizedEmail" AS email,CASE WHEN i."expiresAt"<=NOW() THEN \'EXPIRED\' ELSE i."status" END AS status,i."expiresAt",i."createdAt",COALESCE(array_agg(r."name") FILTER (WHERE r."id" IS NOT NULL),ARRAY[]::TEXT[]) AS roles FROM "Invitation" i LEFT JOIN "InvitationRole" ir ON ir."invitationId"=i."id" LEFT JOIN "Role" r ON r."id"=ir."roleId" WHERE i."organizationId"=$1 AND i."status"=\'PENDING\' GROUP BY i."id" ORDER BY i."createdAt" DESC', [organizationId])).rows;
+    },
+    async revokeInvitation(userId: string, invitationId: string) {
+      const invitation = await db.query('SELECT "organizationId" FROM "Invitation" WHERE "id"=$1', [invitationId]);
+      if (!invitation.rowCount) throw new InvalidInvitationToken();
+      await invitationContext(userId, invitation.rows[0].organizationId);
+      const updated = await db.query('UPDATE "Invitation" SET "status"=\'REVOKED\',"updatedAt"=NOW() WHERE "id"=$1 AND "status"=\'PENDING\' RETURNING "id"', [invitationId]);
+      if (!updated.rowCount) throw new InvalidInvitationToken();
+      return { revoked: true } as const;
+    },
+    async revokeOtherSessions(userId: string, sessionId: string) {
+      const result = await db.query('UPDATE "RefreshTokenFamily" SET "revokedAt"=NOW() WHERE "userId"=$1 AND "id"<>$2 AND "revokedAt" IS NULL', [userId, sessionId]);
+      return { revoked: result.rowCount ?? 0 };
+    },
+    async changePassword(userId: string, sessionId: string, input: { currentPassword: string; newPassword: string }) {
+      const user = await db.query('SELECT "passwordHash" FROM "User" WHERE "id"=$1', [userId]);
+      if (!user.rows[0]?.passwordHash || !(await verifyPassword(user.rows[0].passwordHash, input.currentPassword))) throw new InvalidCredentials();
+      const organizations = await db.query('SELECT "organizationId" FROM "OrganizationMembership" WHERE "userId"=$1', [userId]);
+      await enforcePasswordPolicy(db, input.newPassword, organizations.rows.map(row => row.organizationId as string));
+      const passwordHash = await hashPassword(input.newPassword);
+      await db.query('UPDATE "User" SET "passwordHash"=$2,"updatedAt"=NOW() WHERE "id"=$1', [userId, passwordHash]);
+      await this.revokeOtherSessions(userId, sessionId);
+      return { changed: true } as const;
     },
     async resendInvitation(userId: string, invitationId: string) {
       const invitation = await db.query('SELECT "organizationId", "normalizedEmail" AS email FROM "Invitation" WHERE "id" = $1', [invitationId]);
@@ -284,6 +326,9 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
         const invitation = await client.query('SELECT i."id", i."organizationId", i."normalizedEmail", i."expiresAt", i."status", u."normalizedEmail" AS "userEmail" FROM "Invitation" i CROSS JOIN "User" u WHERE i."tokenHash" = $1 AND u."id" = $2 FOR UPDATE OF i', [refreshHash(secret), userId]);
         const row = invitation.rows[0];
         if (!row || row.status !== 'PENDING' || new Date(row.expiresAt) <= new Date() || row.normalizedEmail !== row.userEmail) throw new InvalidInvitationToken();
+        const existing = await client.query('SELECT "status" FROM "OrganizationMembership" WHERE "organizationId"=$1 AND "userId"=$2 FOR UPDATE', [row.organizationId, userId]);
+        // A suspended person stays suspended until an administrator reactivates them.
+        if (existing.rowCount && !['ACTIVE', 'INVITED'].includes(existing.rows[0].status)) throw new InvalidInvitationToken();
         const membershipId = randomUUID();
         const membership = await client.query('INSERT INTO "OrganizationMembership" ("id", "organizationId", "userId") VALUES ($1, $2, $3) ON CONFLICT ("organizationId", "userId") DO UPDATE SET "status" = \'ACTIVE\', "updatedAt" = NOW() RETURNING "id"', [membershipId, row.organizationId, userId]);
         const roles = await client.query('SELECT "roleId" FROM "InvitationRole" WHERE "invitationId" = $1 AND "organizationId" = $2', [row.id, row.organizationId]);
@@ -312,18 +357,27 @@ export function authStore(db: Database, config: AuthConfig, options: { mailer?: 
       });
     },
     async completeMfaChallenge(challengeSecret: string, code: string, context?: { ipAddress?: string; userAgent?: string }) {
-      return transaction(db, async client => {
-        const challenge = await client.query('SELECT c."id", c."userId", c."expiresAt", c."consumedAt", e."encryptedSecret", u."normalizedEmail" AS email, u."displayName" FROM "MfaChallenge" c JOIN "MfaEnrollment" e ON e."userId" = c."userId" AND e."status" = \'ACTIVE\' JOIN "User" u ON u."id" = c."userId" WHERE c."tokenHash" = $1 FOR UPDATE OF c', [refreshHash(challengeSecret)]);
-        const row = challenge.rows[0]; if (!row || row.consumedAt || new Date(row.expiresAt) <= new Date()) throw new InvalidCredentials();
+      const outcome = await transaction(db, async client => {
+        const challenge = await client.query('SELECT c."id", c."userId", c."expiresAt", c."consumedAt", c."attempts", u."status", e."encryptedSecret", u."normalizedEmail" AS email, u."displayName" FROM "MfaChallenge" c JOIN "MfaEnrollment" e ON e."userId" = c."userId" AND e."status" = \'ACTIVE\' JOIN "User" u ON u."id" = c."userId" WHERE c."tokenHash" = $1 FOR UPDATE OF c', [refreshHash(challengeSecret)]);
+        const row = challenge.rows[0]; if (!row || row.consumedAt || row.status !== 'ACTIVE' || row.attempts >= MFA_ATTEMPTS || new Date(row.expiresAt) <= new Date()) throw new InvalidCredentials();
         let valid = verifyTotp(decryptSecret(row.encryptedSecret, config.accessSecret), code);
         if (!valid) { const recovery = await client.query('UPDATE "MfaRecoveryCode" SET "usedAt" = NOW() WHERE "userId" = $1 AND "codeHash" = $2 AND "usedAt" IS NULL RETURNING "id"', [row.userId, refreshHash(code.replace(/-/g, '').toUpperCase())]); valid = recovery.rowCount === 1; }
-        if (!valid) throw new InvalidCredentials();
+        if (!valid) {
+          // Counted here and committed, so guessing stops after a few tries whatever address they come from.
+          await client.query('UPDATE "MfaChallenge" SET "attempts" = "attempts" + 1 WHERE "id" = $1', [row.id]);
+          await loginHistory(client, row.userId, row.email, 'INVALID_CREDENTIALS', context);
+          return null;
+        }
         await client.query('UPDATE "MfaChallenge" SET "consumedAt" = NOW() WHERE "id" = $1', [row.id]);
+        await client.query('UPDATE "User" SET "failedLoginCount" = 0, "lockedUntil" = NULL WHERE "id" = $1', [row.userId]);
+        await loginHistory(client, row.userId, row.email, 'SUCCESS', context);
         return createSession(client, { id: row.userId, email: row.email, displayName: row.displayName }, context);
       });
+      if (!outcome) throw new InvalidCredentials();
+      return outcome;
     },
     async switchOrganization(userId: string, sessionId: string, organizationId: string) {
-      const result = await db.query('UPDATE "RefreshTokenFamily" f SET "activeOrganizationId" = $3, "lastSeenAt" = NOW() WHERE f."id" = $1 AND f."userId" = $2 AND f."revokedAt" IS NULL AND EXISTS (SELECT 1 FROM "OrganizationMembership" m WHERE m."userId" = $2 AND m."organizationId" = $3 AND m."status" = \'ACTIVE\') RETURNING f."id"', [sessionId, userId, organizationId]);
+      const result = await db.query('UPDATE "RefreshTokenFamily" f SET "activeOrganizationId" = $3, "lastSeenAt" = NOW() WHERE f."id" = $1 AND f."userId" = $2 AND f."revokedAt" IS NULL AND EXISTS (SELECT 1 FROM "OrganizationMembership" m JOIN "Organization" o ON o."id" = m."organizationId" AND o."disabledAt" IS NULL WHERE m."userId" = $2 AND m."organizationId" = $3 AND m."status" = \'ACTIVE\') RETURNING f."id"', [sessionId, userId, organizationId]);
       if (!result.rowCount) throw new InvitationForbidden();
       return { accessToken: await issueAccessToken(config, userId, sessionId), expiresIn: config.accessTtlSeconds, activeOrganizationId: organizationId };
     },

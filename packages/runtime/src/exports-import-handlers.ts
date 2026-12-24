@@ -1,3 +1,76 @@
-import{randomUUID}from'node:crypto';import type{Database}from'./database.js';import{resolveTenantContext,TenantAccessDenied}from'./authorization.js';import{csvExport,excelWorkbook}from'./reports-imports.js';const exportSql:Record<string,string>={risks:'SELECT "reference","title","category","residualScore","reviewDate" FROM "Risk" WHERE "organizationId"=$1',controls:'SELECT "reference","title","type","category","frequency" FROM "UnifiedControl" WHERE "organizationId"=$1 OR "organizationId" IS NULL',assessments:'SELECT "name","type","status","approvedAt" FROM "Assessment" WHERE "organizationId"=$1',findings:'SELECT "title","type","severity","status","dueDate" FROM "Finding" WHERE "organizationId"=$1',tasks:'SELECT "title","type","priority","status","dueDate","progress" FROM "Task" WHERE "organizationId"=$1',assets:'SELECT "name","type","classification","criticality","hostname" FROM "Asset" WHERE "organizationId"=$1',vendors:'SELECT "name","service","classificationTier","contractEndDate" FROM "Vendor" WHERE "organizationId"=$1',evidence:'SELECT "title","type","classification","status","collectedAt","validUntil" FROM "Evidence" WHERE "organizationId"=$1'};export function exportImportHandlers(db:Database){const ctx=(u:string,s:string)=>resolveTenantContext(db,u,s);return{async exportRecords(u:string,s:string,type:string,format:string){const a=await ctx(u,s),sql=exportSql[type];if(!sql)throw new TenantAccessDenied();const r=await db.query(sql,[a.organizationId]);return format==='csv'?{body:Buffer.from(csvExport(r.rows)),contentType:'text/csv',filename:`${type}.csv`}:{body:Buffer.from(excelWorkbook(r.rows)),contentType:'application/vnd.ms-excel',filename:`${type}.xml`}},async processImport(id:string){const session=await db.query('SELECT * FROM "ImportSession" WHERE "id"=$1 AND "status"=\'RUNNING\'',[id]);if(!session.rowCount)return null;const x=session.rows[0],rows=x.previewRows as Array<Record<string,unknown>>,errors:Array<{row:number;message:string}>=[];let created=0,skipped=0;for(let i=0;i<rows.length;i++){const row=rows[i];try{await importRow(db,x.organizationId,x.targetType,row);created++}catch(e){const message=e instanceof Error?e.message:'Import failed';if(/duplicate/i.test(message))skipped++;else errors.push({row:i+1,message})}}await db.query('UPDATE "ImportSession" SET "status"=\'COMPLETED\',"createdCount"=$2,"skippedCount"=$3,"failedCount"=$4,"errors"=$5,"updatedAt"=NOW() WHERE "id"=$1',[id,created,skipped,errors.length,JSON.stringify(errors)]);return{created,skipped,failed:errors.length,errors}}}}
-async function activeMember(db:Database,org:string,id:unknown){const r=await db.query('SELECT 1 FROM "OrganizationMembership" WHERE "id"=$1 AND "organizationId"=$2 AND "status"=\'ACTIVE\'',[id,org]);if(!r.rowCount)throw new Error('Foreign or inactive membership reference.')}async function importRow(db:Database,org:string,type:string,r:Record<string,unknown>){const need=(k:string)=>{const v=r[k];if(v===undefined||v==='')throw new Error(`Missing required column: ${k}.`);return v};if(type==='ASSET'){await activeMember(db,org,need('ownerMembershipId'));await db.query('INSERT INTO "Asset"("id","organizationId","name","type","ownerMembershipId","classification","criticality") VALUES($1,$2,$3,$4,$5,$6,$7)',[randomUUID(),org,need('name'),need('type'),r.ownerMembershipId,r.classification??'INTERNAL',r.criticality??'MEDIUM'])}else if(type==='RISK'){await activeMember(db,org,need('ownerMembershipId'));await db.query('INSERT INTO "Risk"("id","organizationId","reference","title","category","threat","vulnerability","ownerMembershipId") VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),org,need('reference'),need('title'),r.category??'OTHER',r.threat??'Imported',r.vulnerability??'Imported',r.ownerMembershipId])}else if(type==='VENDOR'){await activeMember(db,org,need('businessOwnerMembershipId'));await db.query('INSERT INTO "Vendor"("id","organizationId","name","service","businessOwnerMembershipId") VALUES($1,$2,$3,$4,$5)',[randomUUID(),org,need('name'),need('service'),r.businessOwnerMembershipId])}else if(type==='CONTROL'){await db.query('INSERT INTO "UnifiedControl"("id","organizationId","reference","title","objective","type","category","frequency") VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),org,need('reference'),need('title'),r.objective??'',r.type??'PREVENTIVE',r.category??'GENERAL',r.frequency??'ANNUAL'])}else if(type==='FRAMEWORK_TEMPLATE'){await db.query('INSERT INTO "AssessmentTemplate"("id","organizationId","name","description","version","status") VALUES($1,$2,$3,$4,1,\'DRAFT\')',[randomUUID(),org,need('name'),r.description??'Imported'])}else if(type==='USER'){need('email');throw new Error('User imports require invitation delivery and are recorded for administrator review.')}else throw new Error(`Unsupported import target: ${type}.`)}
-export async function processMappedImports(db:Database){const r=await db.query('UPDATE "ImportSession" SET "status"=\'RUNNING\' WHERE "id" IN(SELECT "id" FROM "ImportSession" WHERE "status"=\'QUEUED\' FOR UPDATE SKIP LOCKED LIMIT 5) RETURNING "id"'),h=exportImportHandlers(db);for(const x of r.rows)await h.processImport(x.id);return r.rows.length}
+import { randomUUID } from 'node:crypto';
+import type { Database } from './database.js';
+import { requireAny, resolveTenantContext, TenantAccessDenied, type PermissionKeyList } from './authorization.js';
+import { writeWorkbook } from './documents.js';
+import { checkRow, csvExport, IMPORT_TARGETS, memberDirectory } from './reports-imports.js';
+
+const REGISTER: PermissionKeyList = ['reports:read', 'compliance:manage', 'risks:manage', 'audits:manage', 'controls:manage'];
+const exportSql: Record<string, string> = {
+  risks: 'SELECT "reference","title","category","status","inherentScore","residualScore","reviewDate" FROM "Risk" WHERE "organizationId"=$1 ORDER BY "reference"',
+  controls: 'SELECT "reference","title","type","category","frequency" FROM "UnifiedControl" WHERE "organizationId"=$1 OR "organizationId" IS NULL ORDER BY "reference"',
+  assessments: 'SELECT "name","type","status","approvedAt" FROM "Assessment" WHERE "organizationId"=$1 ORDER BY "name"',
+  findings: 'SELECT "title","type","severity","status","dueDate" FROM "Finding" WHERE "organizationId"=$1 ORDER BY "dueDate"',
+  tasks: 'SELECT "title","type","priority","status","dueDate","progress" FROM "Task" WHERE "organizationId"=$1 ORDER BY "dueDate"',
+  assets: 'SELECT "name","type","classification","criticality","lifecycleStatus","hostname" FROM "Asset" WHERE "organizationId"=$1 ORDER BY "name"',
+  vendors: 'SELECT "name","service","classificationTier","contractEndDate" FROM "Vendor" WHERE "organizationId"=$1 ORDER BY "name"',
+  evidence: 'SELECT "title","type","classification","status","collectedAt","validUntil" FROM "Evidence" WHERE "organizationId"=$1 ORDER BY "title"',
+};
+
+export function exportImportHandlers(db: Database) {
+  return {
+    async exportRecords(userId: string, sessionId: string, type: string, format: string) {
+      const context = await resolveTenantContext(db, userId, sessionId);
+      requireAny(context, ...REGISTER);
+      const sql = Object.hasOwn(exportSql, type) ? exportSql[type] : undefined;
+      if (!sql || !['csv', 'excel'].includes(format)) throw new TenantAccessDenied();
+      const rows = (await db.query(sql, [context.organizationId])).rows;
+      return format === 'csv'
+        ? { body: Buffer.from(`\uFEFF${csvExport(rows)}`), contentType: 'text/csv; charset=utf-8', filename: `${type}.csv` }
+        : { body: await writeWorkbook(rows, type), contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', filename: `${type}.xlsx` };
+    },
+    async processImport(id: string) {
+      const session = await db.query(`SELECT * FROM "ImportSession" WHERE "id"=$1 AND "status"='RUNNING'`, [id]);
+      if (!session.rowCount) return null;
+      const { organizationId, targetType, previewRows } = session.rows[0];
+      const target = IMPORT_TARGETS[targetType];
+      const people = await memberDirectory(db, organizationId);
+      const errors: Array<{ row: number; message: string }> = [];
+      let created = 0, skipped = 0;
+      for (const [index, row] of (previewRows as Array<Record<string, string>>).entries()) {
+        const problem = target ? checkRow(row, target.columns, people) : 'Unsupported import target.';
+        if (problem) { errors.push({ row: index + 2, message: problem }); continue; }
+        try { await importRow(db, organizationId, targetType, row, people); created++; }
+        catch (error) {
+          if ((error as { code?: string }).code === '23505') { skipped++; errors.push({ row: index + 2, message: 'Skipped. A record with this reference already exists.' }); }
+          else errors.push({ row: index + 2, message: 'This row could not be saved.' });
+        }
+      }
+      const failed = errors.length - skipped;
+      await db.query(`UPDATE "ImportSession" SET "status"='COMPLETED',"createdCount"=$2,"skippedCount"=$3,"failedCount"=$4,"errors"=$5,"updatedAt"=NOW() WHERE "id"=$1`, [id, created, skipped, failed, JSON.stringify(errors)]);
+      return { created, skipped, failed, errors };
+    },
+  };
+}
+
+async function importRow(db: Database, organizationId: string, type: string, row: Record<string, string>, people: Map<string, string>) {
+  const owner = people.get((row.owner ?? '').toLowerCase());
+  if (type === 'ASSET') await db.query('INSERT INTO "Asset"("id","organizationId","name","type","ownerMembershipId","classification","criticality") VALUES($1,$2,$3,$4,$5,$6,$7)', [randomUUID(), organizationId, row.name, row.type, owner, row.classification || 'INTERNAL', row.criticality || 'MEDIUM']);
+  else if (type === 'RISK') await db.query('INSERT INTO "Risk"("id","organizationId","reference","title","category","threat","vulnerability","ownerMembershipId","reviewDate") VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)', [randomUUID(), organizationId, row.reference, row.title, row.category || 'OTHER', row.threat, row.vulnerability, owner, row.reviewDate || null]);
+  else if (type === 'VENDOR') await db.query('INSERT INTO "Vendor"("id","organizationId","name","service","businessOwnerMembershipId","contractEndDate") VALUES($1,$2,$3,$4,$5,$6)', [randomUUID(), organizationId, row.name, row.service, owner, row.contractEndDate || null]);
+  else {
+    const id = randomUUID();
+    await db.query(`WITH control AS (INSERT INTO "UnifiedControl"("id","organizationId","reference","title","objective","type","category","frequency") VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING "id")
+      INSERT INTO "ControlImplementation"("id","organizationId","controlId","implementationScope","status") SELECT $9,$2,"id",'{}','PLANNED' FROM control`,
+    [id, organizationId, row.reference, row.title, row.objective, row.type || 'PREVENTIVE', row.category || 'General', row.frequency || 'ANNUALLY', randomUUID()]);
+  }
+}
+
+export async function processMappedImports(db: Database) {
+  const queued = await db.query(`UPDATE "ImportSession" SET "status"='RUNNING',"updatedAt"=NOW() WHERE "id" IN (SELECT "id" FROM "ImportSession" WHERE "status"='QUEUED' FOR UPDATE SKIP LOCKED LIMIT 5) RETURNING "id"`);
+  const handlers = exportImportHandlers(db);
+  for (const row of queued.rows) {
+    try { await handlers.processImport(row.id); }
+    catch { await db.query(`UPDATE "ImportSession" SET "status"='FAILED',"updatedAt"=NOW() WHERE "id"=$1`, [row.id]); }
+  }
+  return queued.rows.length;
+}

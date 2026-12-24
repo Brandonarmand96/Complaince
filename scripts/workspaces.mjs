@@ -32,7 +32,13 @@ async function concurrent(mode) {
     const child = spawn(process.execPath, npmArgs(args), { cwd: root, stdio: 'inherit', windowsHide: true });
     children.push(child);
     child.once('error', () => stop(1));
-    child.once('exit', (code) => { if (!stopping) stop(code === 0 ? 0 : 1); });
+    child.once('exit', (code) => {
+      if (stopping) return;
+      // One part failing, for example the worker without Redis, should not close the others.
+      console.error(`${name} stopped with code ${code}. The other parts keep running. Fix it, then start again.`);
+      process.exitCode = 1;
+      if (children.every(other => other.exitCode !== null)) stop(1);
+    });
   }
   process.once('SIGINT', () => stop(0));
   process.once('SIGTERM', () => stop(0));

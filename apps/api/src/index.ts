@@ -6,7 +6,10 @@ import { checkRedis } from '@complyos/runtime/redis';
 import { jobStore, makeQueue } from '@complyos/runtime/jobs';
 import { authStore } from '@complyos/runtime/auth';
 import { createSmtpMailer } from '@complyos/runtime/mail';
-import { securityStore } from '@complyos/runtime/security';
+import { rangeBreachChecker, securityStore, useBreachChecker } from '@complyos/runtime/security';
+import { resolveTenantContext } from '@complyos/runtime/authorization';
+import { workspaceStore } from '@complyos/runtime/workspace';
+import { connectProvider, GITHUB_CHECKS } from '@complyos/runtime/github';
 import { governanceApi } from '@complyos/runtime/governance-api';
 import { organizationStore } from '@complyos/runtime/organizations';
 import { businessUnitStore } from '@complyos/runtime/business-units';
@@ -50,13 +53,16 @@ try {
   const db = createDatabase(env.databaseUrl);
   const producer = makeQueue(env.redisUrl, env.queuePrefix);
   const store = jobStore(db, producer.queue, env.queuePrefix);
+  if (env.passwordBreachCheck) useBreachChecker(rangeBreachChecker());
+  const integrations = integrationStore(db, env.auth.accessSecret, connectProvider, GITHUB_CHECKS);
   const auth = authStore(db, env.auth, { mailer: createSmtpMailer(env.smtp), webOrigin: env.webOrigin });
   const security = securityStore(db, env.auth.accessSecret);
   const app = createApp({
+    access: (userId, sessionId) => resolveTenantContext(db, userId, sessionId), publicHosts: env.publicHosts, trustProxy: env.trustProxy, workspace: workspaceStore(db),
     checkDatabase: () => db.query('SELECT 1'), checkRedis: () => checkRedis(env.redisUrl),
-    submitJob: store.submit, listJobs: store.list, logger, webOrigin: env.webOrigin, nodeEnv: env.nodeEnv, auth, security, governance: governanceApi(db), organizations: organizationStore(db), businessUnits: businessUnitStore(db), departments: departmentStore(db), locations: locationStore(db), frameworks: frameworkStore(db), controls: controlStore(db), programs: programStore(db), risks: riskStore(db), riskWorkflows: riskWorkflowStore(db), assets: assetStore(db), assetWorkflows: assetWorkflowStore(db), vendors: vendorStore(db), vendorWorkflows: vendorWorkflowStore(db), workforce: workforceStore(db), findings: findingStore(db), tasks: taskStore(db), capas: capaStore(db), policies: policyStore(db), policyContent: policyContentStore(db), policyPublishing: policyPublishingStore(db), audits: auditStore(db), auditWorkspace: auditWorkspaceStore(db), scoringDashboard: scoringDashboardStore(db), notificationSearch: notificationSearchStore(db), reportsImports: reportImportStore(db), exportImports: exportImportHandlers(db), administration: administrationStore(db), files: fileStore(db,env.files), evidence: evidenceStore(db), assessments: assessmentStore(db), controlWorkflows: controlWorkflowStore(db), requirementPacks: requirementPackStore(db), integrations: integrationStore(db,env.auth.accessSecret), securityIngest: securityIngestStore(db), automatedChecks: automatedCheckStore(db), foundation: platformFoundationStore(db), authConfig: env.auth,
+    submitJob: store.submit, listJobs: store.list, logger, webOrigin: env.webOrigin, nodeEnv: env.nodeEnv, auth, security, governance: governanceApi(db), organizations: organizationStore(db), businessUnits: businessUnitStore(db), departments: departmentStore(db), locations: locationStore(db), frameworks: frameworkStore(db), controls: controlStore(db), programs: programStore(db), risks: riskStore(db), riskWorkflows: riskWorkflowStore(db), assets: assetStore(db), assetWorkflows: assetWorkflowStore(db), vendors: vendorStore(db), vendorWorkflows: vendorWorkflowStore(db), workforce: workforceStore(db), findings: findingStore(db), tasks: taskStore(db), capas: capaStore(db), policies: policyStore(db), policyContent: policyContentStore(db), policyPublishing: policyPublishingStore(db), audits: auditStore(db), auditWorkspace: auditWorkspaceStore(db), scoringDashboard: scoringDashboardStore(db), notificationSearch: notificationSearchStore(db), reportsImports: reportImportStore(db), exportImports: exportImportHandlers(db), administration: administrationStore(db), files: fileStore(db,env.files), evidence: evidenceStore(db), assessments: assessmentStore(db), controlWorkflows: controlWorkflowStore(db), requirementPacks: requirementPackStore(db), integrations, securityIngest: securityIngestStore(db), automatedChecks: automatedCheckStore(db, { runner: integrations, files: env.files }), foundation: platformFoundationStore(db), authConfig: env.auth,
   });
-  const server = app.listen(env.port, '127.0.0.1', () => logger.info({ port: env.port }, 'ComplyOS API started on 127.0.0.1.'));
+  const server = app.listen(env.port, env.host, () => logger.info({ port: env.port, host: env.host }, 'ComplyOS API started.'));
   let closing = false;
   const shutdown = async () => {
     if (closing) return;

@@ -1,5 +1,14 @@
 # Validation and handover record
 
+## 24 December 2026: new screens and fixes
+
+Run on an empty local PostgreSQL and Redis, never on the configured database.
+
+- `npm run test:e2e`: the whole product as ten people with different roles, through the API and worker.
+- `npm run test:browser`: public pages on desktop and phone, and real work in a new workspace on desktop.
+- Every screen was opened as each role at 1360 and 390 pixels wide, looking for crashes, failed requests, sideways scrolling and fields without a label.
+- Email and virus scanning were tested against small stand-in servers. A real mail server, a real ClamAV and a real GitHub account were not used.
+
 ## Local automated checks
 
 - TypeScript, ESLint, API fixtures, web tests and production builds are run from the root validation commands.

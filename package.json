@@ -14,6 +14,8 @@
     "lint": "node scripts/workspaces.mjs lint",
     "test": "node scripts/workspaces.mjs test",
     "test:integration": "node scripts/integration.mjs",
+    "test:e2e": "node scripts/end-to-end.mjs",
+    "test:browser": "node scripts/browser-tests.mjs",
     "validate": "node scripts/workspaces.mjs validate",
     "db:migrate": "node scripts/database.mjs migrate",
     "db:check": "node scripts/database.mjs check",

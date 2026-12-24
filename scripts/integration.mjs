@@ -154,6 +154,10 @@ try {
   assert.ok(storedTokens.rows.every(row => /^[a-f0-9]{64}$/.test(row.tokenHash) && row.tokenHash !== login.refreshToken));
   const rotated = await auth.refresh(login.refreshToken);
   assert.notEqual(rotated.refreshToken, login.refreshToken);
+  // Two tabs may refresh at the same moment, so a token still works for a few seconds after its first use.
+  assert.notEqual((await auth.refresh(login.refreshToken)).refreshToken, rotated.refreshToken);
+  // Later use means that somebody copied it: the whole session ends.
+  await db.query('UPDATE "RefreshToken" SET "usedAt" = NOW() - INTERVAL \'5 minutes\' WHERE "tokenHash" = $1', [createHash('sha256').update(login.refreshToken).digest('hex')]);
   await assert.rejects(() => auth.refresh(login.refreshToken), InvalidRefreshToken);
   await assert.rejects(() => auth.refresh(rotated.refreshToken), InvalidRefreshToken);
   const loginTokenHash = createHash('sha256').update(login.refreshToken).digest('hex');

@@ -16,8 +16,14 @@ Copy workspace examples to `.env` beside each application. Never commit real val
 | `ACCESS_JWT_TTL_SECONDS` | API | Short access-token lifetime | `900` |
 | `REFRESH_TOKEN_TTL_SECONDS` | API | Refresh-family lifetime | `2592000` |
 | `SESSION_INACTIVITY_SECONDS` | API | Idle-session cutoff | `1800` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | API | Local/real mail transport | `127.0.0.1`, `1025`, local sender |
-| `FILE_STORAGE_ROOT` | API | Private evidence-file directory | Application-configured private path |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | API, worker | Mail server and sender | `127.0.0.1`, `1025`, local sender |
+| `SMTP_SECURE` | API, worker | `false`, `starttls` (587) or `true` (465) | `false` |
+| `SMTP_USER`, `SMTP_PASSWORD` | API, worker | Mail server sign-in | Empty |
+| `FILE_ENCRYPTION_SECRET` | API, worker | Encrypts uploaded files. Changing it makes existing files unreadable | Required, at least 32 random characters |
+| `FILE_STORAGE_ROOT`, `FILE_MAX_BYTES` | API, worker | Private file directory and largest upload | `.data/uploads`, `10485760` |
+| `CLAMAV_HOST`, `CLAMAV_PORT` | API, worker | Virus scanner. Files stay locked until it has checked them | `127.0.0.1`, `3310` |
+| `API_HOST`, `API_PUBLIC_HOSTS`, `TRUST_PROXY` | API | Only when the API runs behind a public address | `127.0.0.1`, empty, `false` |
+| `PASSWORD_BREACH_CHECK` | API | `hibp` or `off` | `off` |
 | `VITE_API_URL` | Web | Public loopback API base only | `http://127.0.0.1:4000` |
 | `TEST_DATABASE_URL`, `TEST_REDIS_URL` | Integration tests | Disposable, guarded test resources | No default |
 | `PLAYWRIGHT_CHANNEL` | Browser tests | Browser selection | Edge on Windows; `chromium` optional |

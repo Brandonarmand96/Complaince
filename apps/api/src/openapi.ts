@@ -4,7 +4,7 @@ const jobSchema = { type: 'object', properties: { id: { type: 'string', format: 
 const jsonBody = (schema: object) => ({ required: true, content: { 'application/json': { schema } } });
 const authResponse = { description: 'Access and rotating refresh credentials', content: { 'application/json': { schema: { $ref: '#/components/schemas/AuthResult' } } } };
 export const openapi = {
-  openapi: '3.0.3', info: { title: 'ComplyOS API', version: '0.2.0', description: 'Local foundation with database-backed identity and rotating authentication credentials. Setup jobs are unavailable in production.' },
+  openapi: '3.0.3', info: { title: 'ComplyOS API', version: '0.2.0', description: 'Every route of ComplyOS. Request bodies are read from the rules that check them. Sign in with POST /auth/login and send the access token as a bearer token.' },
   servers: [{ url: '/' }],
   paths: {
     '/health/live': { get: { summary: 'Process liveness', responses: { '200': { description: 'Process is running', content: { 'application/json': { schema: healthSchema } } } } } },

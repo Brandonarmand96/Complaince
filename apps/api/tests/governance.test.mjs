@@ -2,8 +2,8 @@ import { compareSnapshots, domainEventTypes, validateDomainEvent } from '@comply
 import { evaluateConditions, parseMentionIds } from '@complyos/runtime/workflows';
 
 describe('governance primitives', () => {
-  test('registers and validates the eleven supported domain events', () => {
-    expect(domainEventTypes).toHaveLength(11);
+  test('registers and validates the supported domain events', () => {
+    expect(domainEventTypes).toHaveLength(23);
     for (const type of domainEventTypes) expect(() => validateDomainEvent(type, { id: 'resource' })).not.toThrow();
     expect(() => validateDomainEvent('EXECUTE_ARBITRARY_CODE', {})).toThrow(/Unsupported/);
     expect(() => validateDomainEvent(domainEventTypes[0], null)).toThrow(/Unsupported/);

@@ -1,4 +1,7 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseEnv } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
 import { root, runNode } from './process.mjs';
 
@@ -15,7 +18,20 @@ const server = spawn(process.execPath, [
   windowsHide: true,
 });
 
+// With test resources, a real API is started and filled first, and the tests that do real work run too.
+const state = join(root, 'test-results', 'e2e-state.json'), settings = { ...existsSync(join(root, '.env.test')) ? parseEnv(readFileSync(join(root, '.env.test'), 'utf8')) : {}, ...process.env }, live = Boolean(settings.TEST_DATABASE_URL && settings.TEST_REDIS_URL);
+let api;
+if (live) {
+  mkdirSync(join(root, 'test-results'), { recursive: true });
+  rmSync(state, { force: true });
+  api = spawn(process.execPath, ['scripts/end-to-end.mjs', '--serve'], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true, env: { ...process.env, E2E_STATE: state, E2E_API_PORT: '4119', E2E_WEB_ORIGIN: 'http://127.0.0.1:5179' } });
+}
+
 async function stopServer() {
+  if (api?.pid && api.exitCode === null) {
+    // Its API and worker are its own children, so the whole group has to stop.
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(api.pid), '/T', '/F'], { stdio: 'ignore' }); else api.kill('SIGTERM');
+  }
   if (!server.pid || server.exitCode !== null) return;
   server.kill('SIGTERM');
   await Promise.race([
@@ -36,8 +52,15 @@ try {
   }
   if (!ready) throw new Error('Browser test web server was not ready within 15 seconds.');
 
+  if (live) {
+    for (let attempt = 0; !existsSync(state); attempt += 1) {
+      if (api.exitCode !== null || attempt > 720) throw new Error('The API for the browser tests did not start.');
+      await delay(250);
+    }
+  } else console.log('TEST_DATABASE_URL and TEST_REDIS_URL are not set, so only the public pages are tested.');
+
   await runNode(['node_modules/@playwright/test/cli.js', 'test'], {
-    env: { ...process.env, PLAYWRIGHT_EXTERNAL_SERVER: '1' },
+    env: { ...process.env, PLAYWRIGHT_EXTERNAL_SERVER: '1', ...live ? { E2E_STATE: state } : {} },
   });
 } finally {
   await stopServer();
